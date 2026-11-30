@@ -1,0 +1,21 @@
+# Local only
+ref/
+private/
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Node / Next.js / Vercel
+node_modules/
+.next/
+out/
+.vercel/
+.env*
+!.env.example
+
+# Python
+__pycache__/
+.venv/
