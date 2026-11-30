@@ -24,6 +24,8 @@ The sources for every point are in [`docs/`](docs/research/README.md).
 | File | What's inside |
 |---|---|
 | [`docs/problem.md`](docs/problem.md) | The problem in one page |
+| [`docs/glossary.md`](docs/glossary.md) | The garment trade's words, in plain English |
+| [`docs/sdg.md`](docs/sdg.md) | SDG targets 9.3 and 8.2, and how we'll measure impact |
 | [`docs/research/bangladesh-rmg-2026.md`](docs/research/bangladesh-rmg-2026.md) | The industry and its 2026: energy crisis, November unrest, orders leaving |
 | [`docs/research/money-and-trust.md`](docs/research/money-and-trust.md) | What being late costs, who really causes delays, and the finance gap |
 | [`docs/research/regulation-and-trade.md`](docs/research/regulation-and-trade.md) | The rules and duties that make proof worth money, 2026–2029 |
@@ -37,6 +39,8 @@ The sources for every point are in [`docs/`](docs/research/README.md).
 
 - **Target 9.3:** integrate small industries into value chains and markets, with access to credit.
 - **Target 8.2:** productivity through innovation in labour-intensive sectors.
+
+Indicators and baselines are in [`docs/sdg.md`](docs/sdg.md).
 
 ## AI tools used
 
