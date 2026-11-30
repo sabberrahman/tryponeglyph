@@ -25,6 +25,7 @@ The sources for every point are in [`docs/`](docs/research/README.md).
 |---|---|
 | [`docs/problem.md`](docs/problem.md) | The problem in one page |
 | [`docs/glossary.md`](docs/glossary.md) | The garment trade's words, in plain English |
+| [`docs/order-lifecycle.md`](docs/order-lifecycle.md) | How an order moves from PO to ship, who controls each step, and where it slips |
 | [`docs/sdg.md`](docs/sdg.md) | SDG targets 9.3 and 8.2, and how we'll measure impact |
 | [`docs/research/bangladesh-rmg-2026.md`](docs/research/bangladesh-rmg-2026.md) | The industry and its 2026: energy crisis, November unrest, orders leaving |
 | [`docs/research/money-and-trust.md`](docs/research/money-and-trust.md) | What being late costs, who really causes delays, and the finance gap |
@@ -34,6 +35,7 @@ The sources for every point are in [`docs/`](docs/research/README.md).
 | [`docs/research/lessons.md`](docs/research/lessons.md) | Who won and who failed in trade data, credit and supply-chain trust |
 | [`docs/research/data-landscape.md`](docs/research/data-landscape.md) | 465 public sources on Bangladeshi factories, and where public data runs out |
 | [`docs/research/open-source-landscape.md`](docs/research/open-source-landscape.md) | 2,866 repos scanned: what's free, and what's missing |
+| [`docs/research/sources.md`](docs/research/sources.md) | Every source we cite, grouped by publisher |
 
 ## SDG
 

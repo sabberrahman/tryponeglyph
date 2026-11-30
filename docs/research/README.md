@@ -20,6 +20,7 @@ This is everything we've learned about Bangladesh's garment industry, its buyers
 | [`lessons.md`](lessons.md) | Who won and who failed in trade data, credit and supply-chain trust, with a lesson from each |
 | [`data-landscape.md`](data-landscape.md) | 465 public sources on Bangladeshi factories, buyers and shocks, and where public data runs out |
 | [`open-source-landscape.md`](open-source-landscape.md) | A scan of 2,866 repos: what's free, what's hot, and what's missing |
+| [`sources.md`](sources.md) | Every source cited across the repo, grouped by publisher |
 
 ## The short version
 

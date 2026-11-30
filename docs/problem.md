@@ -2,6 +2,20 @@
 
 **In one line:** buyers can't see which Bangladeshi garment factories will deliver on time, so when trouble hits they cut the whole country.
 
+```mermaid
+flowchart LR
+    A["A shock hits: gas cut, power shortfall, port jam, unrest"] --> B["Some factories slow down. Most keep running"]
+    B --> C["Buyers can't see which is which"]
+    C --> D["Orders are pulled from the whole country"]
+    D --> E["Cash runs short, wages are missed"]
+    E --> F["Closures and unrest"]
+    F --> A
+    classDef shock fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+    classDef blind fill:#f3f4f6,stroke:#374151,color:#111827
+    class A,F shock
+    class C blind
+```
+
 ---
 
 ## November 2026 showed it
