@@ -1,5 +1,5 @@
 # Sources
-Every outside source cited in this repo: **227 distinct links from 138 publishers**. They're grouped by publisher, most-cited first, and each entry shows which pages cite it. Figures we couldn't verify are flagged **[U]** in the page that uses them.
+Every outside source cited in this repo: **229 distinct links from 139 publishers**. They're grouped by publisher, most-cited first, and each entry shows which pages cite it. Figures we couldn't verify are flagged **[U]** in the page that uses them.
 
 ## Publishers at a glance
 
@@ -19,6 +19,7 @@ Every outside source cited in this repo: **227 distinct links from 138 publisher
 | [gtreview.com](#gtreviewcom) | 2 |
 | [infor.com](#inforcom) | 2 |
 | [internationalaccord.org](#internationalaccordorg) | 2 |
+| [jojowiki.com](#jojowikicom) | 2 |
 | [observerbd.com](#observerbdcom) | 2 |
 | [sdgs.un.org](#sdgsunorg) | 2 |
 | 121 more publishers | 1 each |
@@ -116,6 +117,11 @@ Every outside source cited in this repo: **227 distinct links from 138 publisher
 
 - [Factory disclosure bangladesh](https://internationalaccord.org/factory-disclosure-bangladesh/) · cited in [data-landscape.md](data-landscape.md)
 - [International Accord](https://internationalaccord.org/bangladesh-factories) · cited in [competitors.md](competitors.md), [regulation-and-trade.md](regulation-and-trade.md)
+
+## jojowiki.com
+
+- [Leone Abbacchio](https://jojowiki.com/Leone_Abbacchio) · cited in [brand/README.md](../brand/README.md)
+- [Moody Blues](https://jojowiki.com/Moody_Blues) · cited in [brand/README.md](../brand/README.md)
 
 ## observerbd.com
 

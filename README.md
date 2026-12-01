@@ -37,6 +37,12 @@ The sources for every point are in [`docs/`](docs/research/README.md).
 | [`docs/research/open-source-landscape.md`](docs/research/open-source-landscape.md) | 2,866 repos scanned: what's free, and what's missing |
 | [`docs/research/sources.md`](docs/research/sources.md) | Every source we cite, grouped by publisher |
 
+## Moody
+
+<p align="center"><img src="docs/brand/moody.png" alt="Moody, our mascot" width="220"></p>
+
+Our mascot and logo is a replay spirit rising out of a glyph stone. Why Moody Blues, how the design got here, and the team crest are in [`docs/brand/`](docs/brand/README.md).
+
 ## SDG
 
 - **Target 9.3:** integrate small industries into value chains and markets, with access to credit.
@@ -46,7 +52,7 @@ Indicators and baselines are in [`docs/sdg.md`](docs/sdg.md).
 
 ## AI tools used
 
-- **Claude (Anthropic):** research assistance and drafting.
+- **Claude (Anthropic):** research assistance, drafting, and coding the mascot drawings (art direction by the team).
 
 ## License
 
