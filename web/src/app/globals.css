@@ -1,0 +1,412 @@
+/* design tokens: one place for every colour and size the site uses */
+:root {
+  --bg: #eceef3;
+  --paper: #f6f7fa;
+  --ink: #1d2230;
+  --ink-2: #444b5c;
+  --mute: #767e8f;
+  --line: #d6dae3;
+  --ring: #6d7cff;
+
+  --glow: #5fe0d0;
+  --glow-hot: #eafffb;
+
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --gutter: clamp(16px, 4vw, 40px);
+  --max: 1120px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.45 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+.page {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* header */
+.top {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 18px var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 15px;
+}
+
+.nav a {
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.nav a:hover {
+  color: var(--ink);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+}
+
+/* hero */
+.hero {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 14px;
+  padding: 8px var(--gutter) 72px;
+  text-align: center;
+}
+
+.hero h1 {
+  margin: 4px 0 0;
+  font-size: clamp(28px, 6vw, 44px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.lede {
+  margin: 0;
+  max-width: 34ch;
+  color: var(--ink-2);
+  font-size: clamp(16px, 2.4vw, 18px);
+}
+
+.hint {
+  margin: 6px 0 0;
+  color: var(--mute);
+  font: 13px var(--mono);
+}
+
+/* Moody */
+.moody {
+  width: min(460px, 86vw);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 24px;
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.moody:hover {
+  transform: translateY(-3px);
+}
+
+.moody:active {
+  transform: translateY(-1px) scale(0.985);
+}
+
+.moody:focus-visible,
+.slab:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 6px;
+}
+
+.moody svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.moody .ol {
+  stroke: #1a1026;
+  stroke-width: 1.9;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.moody .ln {
+  fill: none;
+  stroke: #1a1026;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.moody .fn {
+  fill: none;
+  stroke: #1a1026;
+  stroke-width: 1.15;
+  stroke-linecap: round;
+}
+
+.moody .ink {
+  fill: #1a1026;
+}
+
+.moody .digits {
+  fill: #1d5560;
+}
+
+/* footer */
+.foot {
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  padding: 56px var(--gutter) 28px;
+}
+
+.foot-grid {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px 24px;
+}
+
+@media (min-width: 820px) {
+  .foot-grid {
+    grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+  }
+}
+
+.team {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+@media (min-width: 820px) {
+  .team {
+    grid-column: auto;
+  }
+}
+
+.team img {
+  width: 76px;
+  height: auto;
+  filter: drop-shadow(0 8px 10px rgba(30, 30, 80, 0.25));
+}
+
+.team-name {
+  margin: 0;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.015em;
+}
+
+.team-line {
+  margin: 4px 0 0;
+  color: var(--ink-2);
+  font-size: 14px;
+  max-width: 26ch;
+}
+
+.foot-col h2 {
+  margin: 0 0 12px;
+  color: var(--mute);
+  font: 12px var(--mono);
+  font-weight: 400;
+}
+
+.foot-col ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.foot-col a {
+  color: var(--ink-2);
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.foot-col a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.foot-tag {
+  margin: 0 0 12px;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+.to-top {
+  font: 12px var(--mono);
+}
+
+/* the name, carved into a stone slab like Moody's */
+.slab-wrap {
+  max-width: var(--max);
+  margin: 56px auto 0;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+}
+
+.slab {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 12px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.slab svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.sw-ol {
+  stroke: #1a1026;
+  stroke-width: 1.9;
+  stroke-linejoin: round;
+}
+
+.sw-lip,
+.sw-edge,
+.sw-groove,
+.sw-name-glow {
+  font-family: var(--font-carve), Georgia, "Times New Roman", serif;
+  font-weight: 700;
+}
+
+.sw-lip {
+  fill: #fff;
+  fill-opacity: 0.6;
+}
+
+.sw-edge {
+  fill: #1a1630;
+  fill-opacity: 0.55;
+}
+
+.sw-groove {
+  fill: url(#sw-groove);
+}
+
+.sw-name-glow {
+  filter: drop-shadow(0 0 6px rgba(143, 245, 230, 0.9));
+}
+
+.sw-name-glow tspan {
+  fill: var(--glow-hot);
+  fill-opacity: 0;
+}
+
+.sw-gl {
+  opacity: 0.78;
+}
+
+.sw-crack {
+  opacity: 0.4;
+}
+
+.replaying .sw-name-glow tspan {
+  animation: sw-name 1.3s calc(var(--i) * 90ms) both;
+}
+
+.replaying .sw-gl {
+  animation: sw-gl 1.1s calc(var(--i) * 28ms) both;
+}
+
+.replaying .sw-crack {
+  animation: sw-crack 1.9s ease-in-out both;
+}
+
+@keyframes sw-name {
+  0%,
+  100% {
+    fill-opacity: 0;
+  }
+  30% {
+    fill-opacity: 0.95;
+  }
+}
+
+@keyframes sw-gl {
+  0% {
+    opacity: 0.78;
+  }
+  12% {
+    opacity: 0.25;
+  }
+  38% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.78;
+  }
+}
+
+@keyframes sw-crack {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  45% {
+    opacity: 1;
+  }
+}
+
+.fine {
+  max-width: var(--max);
+  margin: 28px auto 0;
+  text-align: center;
+  color: var(--mute);
+  font-size: 13px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moody {
+    transition: none;
+  }
+  .replaying .sw-name-glow tspan,
+  .replaying .sw-gl,
+  .replaying .sw-crack {
+    animation: none;
+  }
+}
