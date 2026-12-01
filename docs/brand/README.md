@@ -201,7 +201,7 @@ The tokens live in [`web/src/app/globals.css`](../../web/src/app/globals.css).
 | `--glow` | `#5fe0d0` | Replay glow, the timer's colour |
 | `--glow-hot` | `#eafffb` | The white-hot centre of a glow |
 
-**The drawings** (Moody and the footer stone share them)
+**The drawings**
 
 | Part | Value |
 |---|---|
@@ -209,12 +209,13 @@ The tokens live in [`web/src/app/globals.css`](../../web/src/app/globals.css).
 | Line weights (in the 512 box) | Outline 1.9, line 1.6, fine 1.15 |
 | Timer glass | `#a8ece4` to `#4fa5aa`, digits `#1d5560` |
 | Lens glow | `#8ff5e6` |
-| Stone | the same base colours as Moody's block, put through the same filter (hue $-48°$, saturation $0.5$) and the same grain |
+| Footer stone | Granite: a height map from `feTurbulence`, lit by `feDiffuseLighting` from the top left (azimuth $235°$, elevation $50°$), with fine speckle on top. Worn bevels instead of outlines, and a sunken panel. Aged: darker weathered granite, rain streaks and grime, pits, broken chips, crusts of lichen, and moss along the top, the foot and the corners and in the cracks. The moss is shapes pushed out of true by low-frequency noise (`feDisplacementMap`, scale 26), then broken into tufts by high-frequency noise with light tips. |
+| Footer lettering | Each letter sits on a baseline with an x-height of 56, ascenders to 86 and descenders to 30, scaled by 1.29, with 22 between letters; cut as a groove with a lit lip, then inlaid with the glow |
 
 **Type and words**
 
 - System sans for everything, and system mono for hints and labels.
-- Cormorant Garamond (bold, lowercase) only for the name carved into the footer stone, like an inscription.
+- The name in the footer stone isn't a font. It's our own lettering, drawn in the style of the glyphs: straight strokes, cut corners and small ticks, readable as "poneglyph".
 - Lowercase in the interface ("tap Moody", "read"), sentence case in headings, and no all-caps.
 - Very little text: one line under Moody and one short line about what we do.
 
@@ -229,7 +230,7 @@ The tokens live in [`web/src/app/globals.css`](../../web/src/app/globals.css).
 | Eye follow | $\tau = 140$ ms, reach $0.24\,r$, full reach at 160 px |
 | Seal | 540° |
 | Glyph read head | width $1/4.5$ |
-| Footer name | Lights right to left, 90 ms per letter, 1.3 s each; the glyph row below follows at 28 ms per glyph |
+| Footer stone | The same replay as Moody, from the same engine: tap it and the static, the seal and the read head all run |
 
 Nothing moves on its own. At rest the only motion is the clock and the eyes following you; everything else waits for a tap.
 

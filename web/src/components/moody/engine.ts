@@ -94,8 +94,13 @@ export function mountMoody(button: HTMLElement): () => void {
   window.addEventListener("pointermove", onMove);
   document.addEventListener("mouseout", onOut);
 
-  const glyphs = all(".gl").map((n) => ({ n, x: Number(n.getAttribute("data-c")) / 8 }));
+  // a glyph's place along the stone, 0 at the left and 1 at the right (Moody's block counts nine columns)
+  const glyphs = all(".gl").map((n) => ({
+    n,
+    x: n.hasAttribute("data-x") ? Number(n.getAttribute("data-x")) : Number(n.getAttribute("data-c")) / 8,
+  }));
   const seal = one(".sealSpin");
+  const sealCentre = `${seal?.getAttribute("data-cx") ?? "152"} ${seal?.getAttribute("data-cy") ?? "476"}`;
   const cracks = one(".crackGlow");
   const char = one(".char");
   const turbulence = one(".vt");
@@ -259,7 +264,7 @@ export function mountMoody(button: HTMLElement): () => void {
       else if (p < K.PLAY_END) turn = -K.SEAL_TURN;
       else turn = -K.SEAL_TURN + K.SEAL_TURN * ease(k);
     }
-    set(seal, "transform", `rotate(${turn.toFixed(1)} 152 476)`);
+    set(seal, "transform", `rotate(${turn.toFixed(1)} ${sealCentre})`);
     set(cracks, "opacity", (moving ? 0.45 + 0.55 * on : 0.45).toFixed(2));
   }
 

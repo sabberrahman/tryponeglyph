@@ -1,9 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
-
-// a classical serif for the name carved in stone
-const carve = Cormorant_Garamond({ subsets: ["latin"], weight: "700", variable: "--font-carve", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Poneglyph",
@@ -19,7 +15,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={carve.variable}>
+    <html lang="en">
       <body>{children}</body>
     </html>
   );
