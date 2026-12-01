@@ -41,7 +41,7 @@ The sources for every point are in [`docs/`](docs/research/README.md).
 
 <p align="center"><img src="docs/brand/moody.png" alt="Moody, our mascot" width="220"></p>
 
-Our mascot and logo is a replay spirit rising out of a glyph stone. Why Moody Blues, how the design got here, and the team crest are in [`docs/brand/`](docs/brand/README.md).
+Our mascot and logo is a replay spirit rising out of a glyph stone. Why Moody Blues, how the design got here, how it works (with the maths), and the team crest are in [`docs/brand/`](docs/brand/README.md).
 
 ## SDG
 
@@ -52,7 +52,7 @@ Indicators and baselines are in [`docs/sdg.md`](docs/sdg.md).
 
 ## AI tools used
 
-- **Claude (Anthropic):** research assistance, drafting, and coding the mascot drawings (art direction by the team).
+- **Claude (Anthropic):** research assistance, drafting, and code for the mascot drawings and the landing page (art direction by the team).
 
 ## License
 
