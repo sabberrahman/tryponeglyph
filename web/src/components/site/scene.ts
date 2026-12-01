@@ -20,7 +20,7 @@ const f = (n: number) => n.toFixed(1);
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
 // a smooth curve through the points (Catmull-Rom), as a list of samples
-function spline(pts: Pt[], steps: number): Pt[] {
+export function spline(pts: Pt[], steps: number): Pt[] {
   const out: Pt[] = [];
   for (let i = 0; i < pts.length - 1; i++) {
     const p0 = pts[Math.max(0, i - 1)];
@@ -172,4 +172,177 @@ export function trunk(r: () => number, x: number, w: number, top: number, bottom
     w * 1.45,
     5,
   );
+}
+
+// a smooth line through the points, as a path
+export function curve(pts: Pt[]): string {
+  return "M" + spline(pts, 8).map((p) => `${f(p[0])} ${f(p[1])}`).join("L");
+}
+
+// evenly spaced places along a curve, each with the direction the curve is heading there
+export function along(pts: Pt[], step: number): { x: number; y: number; a: number }[] {
+  const s = spline(pts, 8);
+  const out: { x: number; y: number; a: number }[] = [];
+  let walked = 0;
+  let next = step * 0.5;
+  for (let i = 1; i < s.length; i++) {
+    const dx = s[i][0] - s[i - 1][0];
+    const dy = s[i][1] - s[i - 1][1];
+    const d = Math.hypot(dx, dy);
+    while (d > 0 && walked + d >= next) {
+      const t = (next - walked) / d;
+      out.push({ x: s[i - 1][0] + dx * t, y: s[i - 1][1] + dy * t, a: Math.atan2(dy, dx) });
+      next += step;
+    }
+    walked += d;
+  }
+  return out;
+}
+
+// a shrub: twigs fanning up from one root, each carrying pairs of leaves with a midrib.
+// Leaves low on a twig tend to be in shade, the ones at the tips catch the light.
+export function bush(r: () => number, x: number, y: number, spread: number, height: number, count: number) {
+  const out = { twigs: "", leaves: ["", "", ""] as [string, string, string], veins: "", nodes: [] as Pt[], tips: [] as Pt[] };
+  for (let i = 0; i < count; i++) {
+    const t = count === 1 ? 0.5 : i / (count - 1);
+    let a = -Math.PI / 2 + (t - 0.5) * spread + (r() - 0.5) * 0.3;
+    const len = height * (0.55 + r() * 0.5);
+    const steps = Math.max(4, Math.round(len / 9));
+    const bend = (t - 0.5) * 0.8 + (r() - 0.5) * 0.5;
+    let px = x + (t - 0.5) * 16;
+    let py = y;
+    out.twigs += `M${f(px)} ${f(py)}`;
+    for (let k = 1; k <= steps; k++) {
+      a += bend / steps;
+      px += (Math.cos(a) * len) / steps;
+      py += (Math.sin(a) * len) / steps;
+      out.twigs += `L${f(px)} ${f(py)}`;
+      out.nodes.push([px, py]);
+      if (k === steps) out.tips.push([px, py]);
+      for (const side of [1, -1]) {
+        const la = a + side * (0.75 + r() * 0.5);
+        const size = 8 + r() * 7;
+        const tone = r() < 0.25 + 0.45 * (1 - k / steps) ? 0 : r() < 0.6 ? 1 : 2;
+        out.leaves[tone] += leaf(px, py, la, size, size * 0.36);
+        out.veins += `M${f(px)} ${f(py)}L${f(px + Math.cos(la) * size * 0.8)} ${f(py + Math.sin(la) * size * 0.8)}`;
+      }
+    }
+  }
+  return out;
+}
+
+// a frond with real pinnae: each one is a row of small lobes either side of its own midrib
+export function frondFine(x: number, y: number, angle: number, len: number, bend: number) {
+  const steps = Math.max(9, Math.round(len / 6));
+  let a = angle;
+  let px = x;
+  let py = y;
+  let lobes = "";
+  let ribs = `M${f(px)} ${f(py)}`;
+  const nodes: Pt[] = [];
+  for (let i = 1; i <= steps; i++) {
+    const t = i / steps;
+    a += bend / steps;
+    px += Math.cos(a) * (len / steps);
+    py += Math.sin(a) * (len / steps);
+    ribs += `L${f(px)} ${f(py)}`;
+    nodes.push([px, py]);
+    if (i < 2) continue;
+    const size = len * 0.27 * Math.sin(Math.PI * Math.pow(t, 0.6)) + 1.6;
+    for (const side of [1, -1]) {
+      const pa = a + side * 1.0;
+      const n = Math.max(2, Math.round(size / 2.4));
+      ribs += `M${f(px)} ${f(py)}L${f(px + Math.cos(pa) * size)} ${f(py + Math.sin(pa) * size)}`;
+      for (let j = 0; j < n; j++) {
+        const u = (j + 0.5) / n;
+        const lx = px + Math.cos(pa) * size * u;
+        const ly = py + Math.sin(pa) * size * u;
+        const ls = (size / n) * 1.35 * (1 - u * 0.5) + 0.6;
+        lobes += leaf(lx, ly, pa + 0.8, ls, ls * 0.45) + leaf(lx, ly, pa - 0.8, ls, ls * 0.45);
+      }
+    }
+  }
+  return { lobes, ribs, nodes };
+}
+
+// a clump of fine fronds fanning out from one crown
+export function fernFine(r: () => number, x: number, y: number, count: number, len: number) {
+  let lobes = "";
+  let ribs = "";
+  const nodes: Pt[] = [];
+  for (let i = 0; i < count; i++) {
+    const t = count === 1 ? 0.5 : i / (count - 1);
+    const angle = -2.75 + t * 2.35 + (r() - 0.5) * 0.25;
+    const fr = frondFine(x + (r() - 0.5) * 6, y, angle, len * (0.65 + r() * 0.45), (t - 0.5) * 1.5 + (r() - 0.5) * 0.4);
+    lobes += fr.lobes;
+    ribs += fr.ribs;
+    nodes.push(...fr.nodes);
+  }
+  return { lobes, ribs, nodes };
+}
+
+// a young frond still coiled at the tip (a fiddlehead): a stem, then a tightening spiral
+export function fiddlehead(x: number, y: number, h: number, dir: 1 | -1): string {
+  const top: Pt = [x + dir * 3, y - h];
+  const R = h * 0.17;
+  const c: Pt = [top[0] + dir * R, top[1]];
+  let d = `M${f(x)} ${f(y)}Q${f(x - dir * 2)} ${f(y - h * 0.6)} ${f(top[0])} ${f(top[1])}`;
+  for (let i = 1; i <= 40; i++) {
+    const th = (i / 40) * Math.PI * 3.2;
+    const rr = R * Math.exp(-0.32 * th);
+    const ang = Math.PI + th;
+    d += `L${f(c[0] + dir * Math.cos(ang) * rr)} ${f(c[1] + Math.sin(ang) * rr)}`;
+  }
+  return d;
+}
+
+// an orb web strung between real anchor points: a frame through the anchors, spokes from the hub
+// out to the frame, and the capture thread spiralling out across the spokes
+export function orbWeb(r: () => number, hub: Pt, anchors: Pt[], spokes: number, rings: number) {
+  const A = anchors.slice().sort((p, q) => Math.atan2(p[1] - hub[1], p[0] - hub[0]) - Math.atan2(q[1] - hub[1], q[0] - hub[0]));
+  const frame = `M${A.map((p) => `${f(p[0])} ${f(p[1])}`).join("L")}Z`;
+  const ends: Pt[] = [];
+  for (let i = 0; i < spokes; i++) {
+    const a = (i / spokes) * Math.PI * 2 + (r() - 0.5) * 0.12;
+    const dx = Math.cos(a);
+    const dy = Math.sin(a);
+    let best = Infinity;
+    for (let j = 0; j < A.length; j++) {
+      const p = A[j];
+      const q = A[(j + 1) % A.length];
+      const ex = q[0] - p[0];
+      const ey = q[1] - p[1];
+      const den = dx * ey - dy * ex;
+      if (Math.abs(den) < 1e-9) continue;
+      const wx = p[0] - hub[0];
+      const wy = p[1] - hub[1];
+      const t = (wx * ey - wy * ex) / den;
+      const u = (wx * dy - wy * dx) / den;
+      if (t > 0 && u >= 0 && u <= 1) best = Math.min(best, t);
+    }
+    if (best < Infinity) ends.push([hub[0] + dx * best, hub[1] + dy * best]);
+  }
+  const radii = ends.map((e) => `M${f(hub[0])} ${f(hub[1])}L${f(e[0])} ${f(e[1])}`).join("");
+  let spiral = "";
+  const drops: Pt[] = [];
+  const total = rings * ends.length;
+  for (let k = 0; k <= total; k++) {
+    const e = ends[k % ends.length];
+    const fr = 0.16 + (0.8 * k) / total;
+    const pt: Pt = [hub[0] + (e[0] - hub[0]) * fr, hub[1] + (e[1] - hub[1]) * fr];
+    spiral += `${k ? "L" : "M"}${f(pt[0])} ${f(pt[1])}`;
+    if (r() < 0.12) drops.push(pt);
+  }
+  return { frame, radii, spiral, drops };
+}
+
+// a leaf lying flat on the ground, seen at a low angle: its depth is squashed by k
+export function leafFlat(x: number, y: number, a: number, len: number, wide: number, k: number): { blade: string; rib: string } {
+  const c = Math.cos(a);
+  const n = Math.sin(a);
+  const P = (u: number, v: number) => `${f(x + u * c - v * n)} ${f(y + (u * n + v * c) * k)}`;
+  return {
+    blade: `M${P(0, 0)}Q${P(len * 0.5, wide)} ${P(len, 0)}Q${P(len * 0.5, -wide)} ${P(0, 0)}Z`,
+    rib: `M${P(-len * 0.12, 0)}L${P(len * 0.92, 0)}`,
+  };
 }

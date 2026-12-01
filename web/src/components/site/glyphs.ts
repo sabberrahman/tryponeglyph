@@ -12,6 +12,6 @@ export const GLYPHS = [
   "M0 -7V-2M-5 -2H5L0 7Z",
 ];
 
-// the whole scene is 1400 wide, from -100 to 1300; a replay's light runs across all of it
-export const VIEW = "-100 -200 1400 650";
-export const across = (x: number) => ((x + 100) / 1400).toFixed(3);
+// the whole scene is 1360 wide, from -80 to 1280; a replay's light runs across all of it
+export const VIEW = "-80 -150 1360 560";
+export const across = (x: number) => ((x + 80) / 1360).toFixed(3);

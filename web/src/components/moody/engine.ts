@@ -36,7 +36,11 @@ function hhmmss(t: number) {
   return p(Math.floor(s / 3600)) + p(Math.floor(s / 60) % 60) + p(s % 60);
 }
 
-export function mountMoody(button: HTMLElement): () => void {
+// what a figure's surroundings are told every frame: how fast and which way the tape runs
+// (1 at rest, below zero while it rewinds), how far back it has gone (0 to -1), and the replay's progress
+export type TapeFrame = { now: number; dt: number; tape: number; back: number; p: number };
+
+export function mountMoody(button: HTMLElement, opts: { onFrame?: (f: TapeFrame) => void } = {}): () => void {
   const svg = button.querySelector("svg");
   if (!svg) return () => {};
 
@@ -103,9 +107,6 @@ export function mountMoody(button: HTMLElement): () => void {
   const seal = one(".sealSpin");
   const sealCentre = `${seal?.getAttribute("data-cx") ?? "152"} ${seal?.getAttribute("data-cy") ?? "476"}`;
   const cracks = all(".crackGlow");
-  // the world around the stone: things that slide back with the tape, and things that lean
-  const drifters = all("[data-drift]").map((n) => ({ n, far: Number(n.getAttribute("data-drift")), lift: Number(n.getAttribute("data-lift") ?? 0) }));
-  const leaners = all("[data-lean]").map((n) => ({ n, angle: Number(n.getAttribute("data-lean")), base: n.getAttribute("data-base") ?? "0" }));
   const char = one(".char");
   const turbulence = one(".vt");
   const displace = one(".vd");
@@ -272,18 +273,23 @@ export function mountMoody(button: HTMLElement): () => void {
     const crackGlow = (moving ? 0.45 + 0.55 * on : 0.45).toFixed(2);
     for (const c of cracks) set(c, "opacity", crackGlow);
 
-    // how far back the tape has run, 0 at rest and -1 at the far end of the rewind
+    // how far back the tape has run, 0 at rest and -1 at the far end of the rewind, and how fast it runs now
     const back = turn / K.SEAL_TURN;
-    for (const d of drifters) set(d.n, "transform", `translate(${(back * d.far).toFixed(1)} ${(back * d.lift).toFixed(1)})`);
-    for (const l of leaners) set(l.n, "transform", `translate(0 ${l.base}) skewX(${(-back * l.angle).toFixed(2)}) translate(0 -${l.base})`);
+    const tape = !moving ? 1 : p < K.REW_END ? -(1 + 9 * on) : p < K.PLAY_END ? 0.45 : 1 + 9 * on;
+    opts.onFrame?.({ now, dt, tape, back, p });
   }
+
+  // nothing runs while the figure is off screen
+  let visible = true;
+  const seen = new IntersectionObserver(([e]) => (visible = e.isIntersecting), { rootMargin: "120px" });
+  seen.observe(button);
 
   let raf = 0;
   let prev = performance.now();
   const frame = (now: number) => {
     const dt = Math.min(64, now - prev);
     prev = now;
-    tick(now, dt);
+    if (visible) tick(now, dt);
     raf = requestAnimationFrame(frame);
   };
   tick(prev, 16);
@@ -291,6 +297,7 @@ export function mountMoody(button: HTMLElement): () => void {
 
   return () => {
     cancelAnimationFrame(raf);
+    seen.disconnect();
     window.removeEventListener("pointermove", onMove);
     document.removeEventListener("mouseout", onOut);
     button.removeEventListener("click", onClick);

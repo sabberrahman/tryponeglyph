@@ -4,6 +4,11 @@ import { useEffect, useRef } from "react";
 import { mountMoody } from "@/components/moody/engine";
 import { GLYPHS, VIEW, across } from "./glyphs";
 import { Back, Front, Live, SceneDefs } from "./Ruins";
+import { makeLife } from "./life";
+import { playReplay } from "./sound";
+
+// the same timings as Moody's replay
+const REPLAY = { ms: 4200, rewindEnd: 0.38, playEnd: 0.74 };
 
 const SEAL = "M0 -8.5a8.5 8.5 0 1 0 .01 0M.5 -4L-3.5 0L.5 4M5 -4L1 0L5 4";
 
@@ -140,11 +145,48 @@ function Inlay({ strokes, glow, core }: { strokes: Stroke[]; glow: number; core:
 // turning back, and the light running right to left across the whole scene, then forward again.
 export default function StoneWordmark() {
   const ref = useRef<HTMLButtonElement>(null);
-  useEffect(() => (ref.current ? mountMoody(ref.current) : undefined), []);
+  const flash = useRef<HTMLSpanElement>(null);
+  const ring = useRef<HTMLSpanElement>(null);
+  const lastTap = useRef(-1e9);
+  useEffect(() => (ref.current ? mountMoody(ref.current, { onFrame: makeLife(ref.current) }) : undefined), []);
+
+  // the moment time stops: colours invert in a wave from where you tapped, then the wave rolls back
+  const stopTime = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const now = performance.now();
+    if (now - lastTap.current < REPLAY.ms + 100) return;
+    lastTap.current = now;
+    playReplay(REPLAY.ms, REPLAY.rewindEnd, REPLAY.playEnd);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const box = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX ? e.clientX - box.left : box.width / 2;
+    const y = e.clientY ? e.clientY - box.top : box.height / 2;
+    const reach = Math.hypot(Math.max(x, box.width - x), Math.max(y, box.height - y));
+    const at = `at ${x.toFixed(0)}px ${y.toFixed(0)}px`;
+    flash.current?.animate(
+      [
+        { clipPath: `circle(0px ${at})` },
+        { clipPath: `circle(${reach.toFixed(0)}px ${at})`, offset: 0.4 },
+        { clipPath: `circle(${reach.toFixed(0)}px ${at})`, offset: 0.55 },
+        { clipPath: `circle(0px ${at})` },
+      ],
+      { duration: 1100, easing: "cubic-bezier(.6,0,.25,1)" },
+    );
+    if (ring.current) {
+      ring.current.style.left = `${x}px`;
+      ring.current.style.top = `${y}px`;
+      ring.current.animate(
+        [
+          { width: "0px", height: "0px", opacity: 1 },
+          { width: `${(reach * 2).toFixed(0)}px`, height: `${(reach * 2).toFixed(0)}px`, opacity: 0 },
+        ],
+        { duration: 520, easing: "cubic-bezier(.2,.6,.3,1)" },
+      );
+    }
+  };
 
   return (
     <div className="slab-wrap">
-      <button ref={ref} type="button" className="slab" aria-label="poneglyph, replay">
+      <button ref={ref} type="button" className="slab" aria-label="poneglyph, replay" onClick={stopTime}>
         <svg className="sc" viewBox={VIEW} preserveAspectRatio="xMidYMax meet" aria-hidden="true">
           <SceneDefs />
           <Back />
@@ -364,6 +406,8 @@ export default function StoneWordmark() {
         <svg className="sc sc-live" viewBox={VIEW} preserveAspectRatio="xMidYMax meet" aria-hidden="true">
           <Live />
         </svg>
+        <span ref={flash} className="timestop" aria-hidden="true" />
+        <span ref={ring} className="timestop-ring" aria-hidden="true" />
       </button>
       <p className="scene-fine">
         <span>tap the stone · </span>© 2026 Speedwagon Foundation · MIT licence

@@ -1,5 +1,6 @@
 import { LINKS } from "./links";
 import StoneWordmark from "./StoneWordmark";
+import TeamRow from "./TeamRow";
 
 const COLUMNS = [
   {
@@ -31,6 +32,7 @@ export default function Footer() {
             <p className="team-name">Speedwagon Foundation</p>
             <p className="team-line">Four of us, from four universities in Bangladesh.</p>
           </div>
+          <TeamRow />
         </div>
 
         {COLUMNS.map((col) => (
