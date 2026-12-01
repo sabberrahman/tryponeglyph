@@ -41,8 +41,9 @@ export function mountMoody(button: HTMLElement): () => void {
   if (!svg) return () => {};
 
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const one = (sel: string) => svg.querySelector(sel);
-  const all = (sel: string) => Array.from(svg.querySelectorAll(sel));
+  // a figure may be drawn in several stacked layers, so look through the whole button
+  const one = (sel: string) => button.querySelector(sel);
+  const all = (sel: string) => Array.from(button.querySelectorAll(sel));
 
   // only touch the DOM when a value really changes
   const last = new WeakMap<Element, Map<string, string>>();
@@ -101,7 +102,10 @@ export function mountMoody(button: HTMLElement): () => void {
   }));
   const seal = one(".sealSpin");
   const sealCentre = `${seal?.getAttribute("data-cx") ?? "152"} ${seal?.getAttribute("data-cy") ?? "476"}`;
-  const cracks = one(".crackGlow");
+  const cracks = all(".crackGlow");
+  // the world around the stone: things that slide back with the tape, and things that lean
+  const drifters = all("[data-drift]").map((n) => ({ n, far: Number(n.getAttribute("data-drift")), lift: Number(n.getAttribute("data-lift") ?? 0) }));
+  const leaners = all("[data-lean]").map((n) => ({ n, angle: Number(n.getAttribute("data-lean")), base: n.getAttribute("data-base") ?? "0" }));
   const char = one(".char");
   const turbulence = one(".vt");
   const displace = one(".vd");
@@ -265,7 +269,13 @@ export function mountMoody(button: HTMLElement): () => void {
       else turn = -K.SEAL_TURN + K.SEAL_TURN * ease(k);
     }
     set(seal, "transform", `rotate(${turn.toFixed(1)} ${sealCentre})`);
-    set(cracks, "opacity", (moving ? 0.45 + 0.55 * on : 0.45).toFixed(2));
+    const crackGlow = (moving ? 0.45 + 0.55 * on : 0.45).toFixed(2);
+    for (const c of cracks) set(c, "opacity", crackGlow);
+
+    // how far back the tape has run, 0 at rest and -1 at the far end of the rewind
+    const back = turn / K.SEAL_TURN;
+    for (const d of drifters) set(d.n, "transform", `translate(${(back * d.far).toFixed(1)} ${(back * d.lift).toFixed(1)})`);
+    for (const l of leaners) set(l.n, "transform", `translate(0 ${l.base}) skewX(${(-back * l.angle).toFixed(2)}) translate(0 -${l.base})`);
   }
 
   let raf = 0;

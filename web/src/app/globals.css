@@ -178,7 +178,8 @@ a {
 .foot {
   background: var(--paper);
   border-top: 1px solid var(--line);
-  padding: 56px var(--gutter) 28px;
+  padding: 56px var(--gutter) 0;
+  overflow: hidden;
 }
 
 .foot-grid {
@@ -265,37 +266,61 @@ a {
   font: 12px var(--mono);
 }
 
-/* the name, carved into a stone slab like Moody's */
+/* the footer scene: the stone in its ruins, edge to edge at the foot of the page */
 .slab-wrap {
-  max-width: var(--max);
-  margin: 56px auto 0;
-  display: grid;
-  justify-items: center;
-  gap: 2px;
+  position: relative;
+  margin: 40px calc(-1 * var(--gutter)) 0;
 }
 
 .slab {
+  position: relative;
+  display: block;
   width: 100%;
+  aspect-ratio: 1400 / 650;
   padding: 0;
   border: 0;
   background: none;
-  border-radius: 12px;
+  overflow: hidden;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 
-.slab svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
+.slab:focus-visible {
+  outline-offset: -4px;
 }
 
-.fine {
-  max-width: var(--max);
-  margin: 28px auto 0;
-  text-align: center;
-  color: var(--mute);
-  font-size: 13px;
+.sc {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
 }
+
+/* the two layers that change on a replay get their own surface, so the still ones never repaint */
+.sc-stone,
+.sc-live {
+  will-change: transform;
+}
+
+.scene-fine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(5px, 1.1vw, 16px);
+  margin: 0;
+  padding: 0 12px;
+  text-align: center;
+  color: rgba(236, 241, 232, 0.8);
+  font: clamp(10px, 2.5vw, 12px) var(--mono);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+}
+
+@media (max-width: 520px) {
+  .scene-fine span {
+    display: none;
+  }
+}
+
 

@@ -56,8 +56,6 @@ export default function Footer() {
       </div>
 
       <StoneWordmark />
-
-      <p className="fine">© 2026 Speedwagon Foundation · MIT licence</p>
     </footer>
   );
 }

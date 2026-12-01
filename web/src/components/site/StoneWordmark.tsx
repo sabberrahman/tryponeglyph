@@ -2,20 +2,9 @@
 
 import { useEffect, useRef } from "react";
 import { mountMoody } from "@/components/moody/engine";
+import { GLYPHS, VIEW, across } from "./glyphs";
+import { Back, Front, Live, SceneDefs } from "./Ruins";
 
-// our own ten glyphs, the same set that is carved into Moody's stone (10 × 14 units, centred)
-const GLYPHS = [
-  "M-3 -7V7M-3 -2H4M-3 3H1",
-  "M-3.5 -3.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0M0 0V7M-3 4H3",
-  "M-5 7L0 -7L5 7M-2 2H2",
-  "M-5 -7H5M0 -7V7M-3 7H3",
-  "M-4 -7L4 0L-4 7M1 0H5",
-  "M0 -7L5 0L0 7L-5 0ZM0 -3V3",
-  "M-4 -7V7H4M0 -7V2",
-  "M-5 -3H5M-2 -7V7M2 -3V7",
-  "M-4 -7Q6 0 -4 7M1 -4V4",
-  "M0 -7V-2M-5 -2H5L0 7Z",
-];
 const SEAL = "M0 -8.5a8.5 8.5 0 1 0 .01 0M.5 -4L-3.5 0L.5 4M5 -4L1 0L5 4";
 
 // "poneglyph" in our own lettering: straight strokes, cut corners and small ticks, like the glyphs.
@@ -34,7 +23,7 @@ const WORD = "poneglyph";
 const GAP = 22;
 const SCALE = 1.29;
 const BASELINE = 206;
-const NAME_SPAN = [280, 1110]; // where the light runs, left to right
+const NAME_SPAN = [280, 1110]; // the name sits centred in this stretch of the stone
 
 const WIDTH = [...WORD].reduce((sum, ch) => sum + LETTER[ch].w, 0) + GAP * (WORD.length - 1);
 const START = (NAME_SPAN[0] + NAME_SPAN[1]) / 2 - (WIDTH * SCALE) / 2;
@@ -42,14 +31,14 @@ const NAME = [...WORD].map((ch, i) => {
   const before = [...WORD.slice(0, i)].reduce((sum, c) => sum + LETTER[c].w + GAP, 0);
   const x = START + before * SCALE;
   const centre = x + (LETTER[ch].w * SCALE) / 2;
-  return { d: LETTER[ch].d, at: `translate(${x.toFixed(1)} ${BASELINE}) scale(${SCALE})`, pos: (centre - NAME_SPAN[0]) / (NAME_SPAN[1] - NAME_SPAN[0]) };
+  return { d: LETTER[ch].d, at: `translate(${x.toFixed(1)} ${BASELINE}) scale(${SCALE})`, pos: across(centre) };
 });
 
 // a row of small glyphs under the name
 const ROW_Y = 260;
 const ROW = Array.from({ length: 28 }, (_, i) => {
   const x = 300 + i * 29;
-  return { d: GLYPHS[(i * 7 + 3) % GLYPHS.length], at: `translate(${x} ${ROW_Y}) scale(1.02)`, pos: (x - NAME_SPAN[0]) / (NAME_SPAN[1] - NAME_SPAN[0]) };
+  return { d: GLYPHS[(i * 7 + 3) % GLYPHS.length], at: `translate(${x} ${ROW_Y}) scale(1.02)`, pos: across(x) };
 });
 
 // the slab: a front face with worn edges, a sliver of top, and the right side in shade
@@ -108,7 +97,7 @@ const LICHEN: [number, number, number][] = [
 ];
 const STREAKS = "M298 60V176M512 58V128M764 58V152M986 60V200M1092 60V140";
 
-type Stroke = { d: string; at: string; pos: number };
+type Stroke = { d: string; at: string; pos: string };
 
 // a line cut into the stone: its lit lower lip, then the groove
 function Cut({ strokes, width }: { strokes: Stroke[]; width: number }) {
@@ -134,21 +123,21 @@ function Inlay({ strokes, glow, core }: { strokes: Stroke[]; glow: number; core:
     <g fill="none" strokeLinecap="round" strokeLinejoin="round" filter="url(#sw-rough)">
       <g stroke="#8ff5e6" strokeWidth={glow} filter="url(#sw-glow)">
         {strokes.map((s) => (
-          <path key={s.at} className="gl" data-x={s.pos.toFixed(3)} d={s.d} transform={s.at} />
+          <path key={s.at} className="gl" data-x={s.pos} d={s.d} transform={s.at} />
         ))}
       </g>
       <g stroke="#eafffb" strokeWidth={core}>
         {strokes.map((s) => (
-          <path key={s.at} className="gl" data-x={s.pos.toFixed(3)} d={s.d} transform={s.at} />
+          <path key={s.at} className="gl" data-x={s.pos} d={s.d} transform={s.at} />
         ))}
       </g>
     </g>
   );
 }
 
-// The name, cut into a stone slab in our own lettering, glowing like Moody's stone.
-// Tapping it runs the same replay as tapping Moody: static, the seal turning back,
-// and the light running right to left, then forward again.
+// The name, cut into a stone slab in our own lettering, glowing like Moody's stone, in the ruins
+// it has stood in for a long time. Tapping it runs the same replay as tapping Moody: static, the seal
+// turning back, and the light running right to left across the whole scene, then forward again.
 export default function StoneWordmark() {
   const ref = useRef<HTMLButtonElement>(null);
   useEffect(() => (ref.current ? mountMoody(ref.current) : undefined), []);
@@ -156,7 +145,12 @@ export default function StoneWordmark() {
   return (
     <div className="slab-wrap">
       <button ref={ref} type="button" className="slab" aria-label="poneglyph, replay">
-        <svg viewBox="0 0 1200 340" aria-hidden="true">
+        <svg className="sc" viewBox={VIEW} preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+          <SceneDefs />
+          <Back />
+        </svg>
+
+        <svg className="sc sc-stone" viewBox={VIEW} preserveAspectRatio="xMidYMax meet" aria-hidden="true">
           <defs>
             <linearGradient id="sw-front" x1="0" y1="0" x2=".06" y2="1">
               <stop offset="0" stopColor="#a4abb8" />
@@ -357,12 +351,23 @@ export default function StoneWordmark() {
               <path d={SEAL} transform={`translate(${SEAL_AT.x} ${SEAL_AT.y}) scale(5)`} stroke="#8ff5e6" strokeWidth="1.5" filter="url(#sw-glow)" opacity=".85" />
               <path d={SEAL} transform={`translate(${SEAL_AT.x} ${SEAL_AT.y}) scale(5)`} stroke="#eafffb" strokeWidth=".55" />
             </g>
-            <Inlay strokes={NAME} glow={3.4} core={1.3} />
-            <Inlay strokes={ROW} glow={2.4} core={0.9} />
+            <g id="sw-inlays">
+              <Inlay strokes={NAME} glow={3.4} core={1.3} />
+              <Inlay strokes={ROW} glow={2.4} core={0.9} />
+            </g>
           </g>
         </svg>
+
+        <svg className="sc" viewBox={VIEW} preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+          <Front />
+        </svg>
+        <svg className="sc sc-live" viewBox={VIEW} preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+          <Live />
+        </svg>
       </button>
-      <p className="hint">tap the stone</p>
+      <p className="scene-fine">
+        <span>tap the stone · </span>© 2026 Speedwagon Foundation · MIT licence
+      </p>
     </div>
   );
 }
