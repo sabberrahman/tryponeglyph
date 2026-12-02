@@ -96,6 +96,10 @@ body {
 .group:hover > .bracket.tr { transform: translate(3px, -3px); }
 .group:hover > .bracket.bl { transform: translate(-3px, 3px); }
 .group:hover > .bracket.frame { opacity: 0.22; }
+/* the hero video's play button: the brackets spread when you're anywhere over the video */
+.vid-frame:hover .vid-play > .bracket.tr { transform: translate(3px, -3px); }
+.vid-frame:hover .vid-play > .bracket.bl { transform: translate(-3px, 3px); }
+.vid-frame:hover .vid-play > .bracket.frame { opacity: 0.22; }
 
 /* ---------- buttons: soft top-to-bottom shading, a 1px edge, a line of light on top. They never move. ---------- */
 .gloss {

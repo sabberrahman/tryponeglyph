@@ -2,13 +2,12 @@
 
 import { Fragment, useCallback, useEffect, useRef, useState, type PointerEvent, type RefObject } from "react";
 import { createPortal } from "react-dom";
-import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
+import { useReducedMotion } from "motion/react";
+import { Brackets } from "@/components/primitives/Brackets";
 import { useLang } from "@/lib/lang";
 import { react } from "@/lib/mascot";
 import { FILM_CHAPTERS, FILM_LINES, captionAt, chapterAt, lineAt } from "@/content/film";
 
-const PILL = { w: 168, h: 50 }; // keep in sync with the pill's size below — used to clamp it inside the frame
-const EDGE = 14;
 
 function PlayIcon({ big }: { big?: boolean }) {
   return (
@@ -76,8 +75,8 @@ const fmt = (s: number) => {
 };
 
 /**
- * heyclicky-style hero video: one big rounded frame with a quiet, muted preview loop and a green
- * "play video" pill that follows the cursor. Pressing play (or any "#watch" link on the page) opens
+ * hero video: one big rounded frame with a quiet, muted preview loop and a still orange
+ * "play video" button in the middle. Pressing play (or any "#watch" link on the page) opens
  * the full film in a theater player: the page dims and blurs, custom controls, Esc / outside click to close.
  * The full film only downloads on the first play (phones get the 720p file).
  */
@@ -90,39 +89,7 @@ export function HeroVideo({ src, srcMobile, preview, poster }: { src?: string; s
   const inView = useRef(true);
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
-  const [hover, setHover] = useState(false);
   useEffect(() => setMounted(true), []);
-
-  // pill position, in px from the frame's top-left. starts centred; springs after the cursor.
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const sx = useSpring(x, { stiffness: 420, damping: 38, mass: 0.6 });
-  const sy = useSpring(y, { stiffness: 420, damping: 38, mass: 0.6 });
-
-  const centre = () => {
-    const r = frameRef.current?.getBoundingClientRect();
-    if (!r) return;
-    x.set(r.width / 2);
-    y.set(r.height / 2);
-  };
-
-  useEffect(() => {
-    centre();
-    const ro = new ResizeObserver(() => {
-      if (!hover) centre();
-    });
-    if (frameRef.current) ro.observe(frameRef.current);
-    return () => ro.disconnect();
-  }, [hover]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  const follow = (e: PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== "mouse" || reduce) return;
-    const r = e.currentTarget.getBoundingClientRect();
-    const minX = PILL.w / 2 + EDGE;
-    const minY = PILL.h / 2 + EDGE;
-    x.set(Math.min(Math.max(e.clientX - r.left, minX), r.width - minX));
-    y.set(Math.min(Math.max(e.clientY - r.top, minY), r.height - minY));
-  };
 
   // play() is called right inside the click, so phones allow sound
   const openPlayer = useCallback(() => {
@@ -192,14 +159,8 @@ export function HeroVideo({ src, srcMobile, preview, poster }: { src?: string; s
     <div id="watch" className="relative z-10 mx-auto w-full max-w-[940px] scroll-mt-24 px-1 pb-20">
       <div
         ref={frameRef}
-        onPointerEnter={() => setHover(true)}
-        onPointerMove={follow}
-        onPointerLeave={() => {
-          setHover(false);
-          centre();
-        }}
         onClick={openPlayer}
-        className={`relative aspect-video w-full overflow-hidden rounded-[22px] bg-[#141413] shadow-[0_50px_90px_-40px_rgba(0,0,0,0.55),0_2px_8px_rgba(0,0,0,0.08)] ring-1 ring-black/80 cursor-pointer md:cursor-none`}
+        className={`vid-frame relative aspect-video w-full cursor-pointer overflow-hidden rounded-[22px] bg-[#141413] shadow-[0_50px_90px_-40px_rgba(0,0,0,0.55),0_2px_8px_rgba(0,0,0,0.08)] ring-1 ring-black/80`}
       >
         {src ? (
           <video
@@ -218,17 +179,16 @@ export function HeroVideo({ src, srcMobile, preview, poster }: { src?: string; s
           <Poster />
         )}
 
-        {/* the cursor-following pill (the page's orange action button) */}
-        <motion.div
-          aria-hidden
-          style={{ left: sx, top: sy, width: PILL.w, height: PILL.h }}
-          className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-1/2"
-        >
-          <span className="gloss gloss-accent !flex !h-full !w-full !gap-2.5 !rounded-full !px-0 justify-center !text-[18px] max-sm:scale-[0.74]">
-            <PlayIcon />
-            play video
-          </span>
-        </motion.div>
+        {/* the play button: still, in the middle, the same orange button and corner brackets as the last section's */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 z-10 grid place-items-center">
+          <div className="vid-play relative inline-flex p-2.5 text-white/75 max-sm:scale-[0.82]">
+            <Brackets size={11} />
+            <span className="gloss gloss-accent">
+              <PlayIcon />
+              <span>play video</span>
+            </span>
+          </div>
+        </div>
       </div>
       <div className="mt-3 text-center font-mono text-[12px] text-ink-3">{t.video.title}</div>
       {mounted && src && createPortal(<Theater open={open} onClose={closePlayer} filmRef={filmRef} poster={poster} />, document.body)}
