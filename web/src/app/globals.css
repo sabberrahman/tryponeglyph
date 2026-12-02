@@ -40,38 +40,211 @@ a {
   flex-direction: column;
 }
 
-/* header */
+/* header: it stays at the top, so Moody can talk about whatever you scroll to. At the top of the
+   page it sits flat; once you scroll it folds into a floating pill. */
 .top {
-  width: 100%;
-  max-width: var(--max);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: 68px;
+  padding: 0 var(--gutter);
+}
+
+.top-in {
+  max-width: 1240px;
+  height: 64px;
   margin: 0 auto;
-  padding: 18px var(--gutter);
+  padding: 0 4px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  border-radius: 999px;
+  transition: max-width 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), height 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    margin 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), padding 0.45s, background 0.3s, box-shadow 0.3s;
+}
+
+[data-scrolled] .top-in {
+  max-width: 980px;
+  height: 54px;
+  margin-top: 8px;
+  padding: 0 8px 0 14px;
+  background: rgba(255, 255, 255, 0.82);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: 0 0 0 1px rgba(29, 34, 48, 0.06), 0 10px 30px -12px rgba(29, 34, 48, 0.28);
+}
+
+[data-scrolled] .moody-head {
+  transform: scale(0.8);
+}
+
+.moody-head {
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.top-cta {
+  justify-self: end;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
+  font-size: 15px;
+}
+
+.top-link {
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.top-link:hover {
+  color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .top-in {
+    grid-template-columns: 1fr auto;
+  }
+
+  .nav {
+    display: none !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .top-link {
+    display: none;
+  }
 }
 
 .brand {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 10px;
+}
+
+.brand-name {
+  color: inherit;
   text-decoration: none;
   font-weight: 700;
   font-size: 20px;
   letter-spacing: -0.02em;
 }
 
+.moody-head {
+  display: block;
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 10px;
+  -webkit-tap-highlight-color: transparent;
+  /* the stone below the chin fades out instead of being cut */
+  -webkit-mask-image: linear-gradient(to bottom, #000 92%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 92%, transparent 100%);
+}
+
+.moody-head:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* Moody's speech bubble: a small, quiet card under the head */
+.bubble {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 2px;
+  width: max-content;
+  max-width: min(290px, calc(100vw - 2 * var(--gutter)));
+  padding: 5px 9px 6px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(20, 24, 48, 0.06);
+  box-shadow: 0 6px 16px -8px rgba(20, 24, 48, 0.28);
+  opacity: 0;
+  transform: translateY(-3px);
+  transition: opacity 0.2s, transform 0.2s;
+  pointer-events: none;
+}
+
+.bubble.on {
+  opacity: 1;
+  transform: none;
+}
+
+.bubble::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 16px;
+  width: 8px;
+  height: 8px;
+  background: #fff;
+  border-left: 1px solid rgba(20, 24, 48, 0.06);
+  border-top: 1px solid rgba(20, 24, 48, 0.06);
+  transform: rotate(45deg);
+}
+
+.bubble-stamp {
+  margin-right: 5px;
+  color: #1b8c80;
+  font: 10px var(--mono);
+}
+
+.bubble-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  color: var(--ink-2);
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 0.95em;
+  margin-left: 1px;
+  vertical-align: -0.12em;
+  border-radius: 1px;
+  background: var(--glow);
+}
+
+.caret.done {
+  opacity: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 .nav {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 26px;
   font-size: 15px;
 }
 
 .nav a {
   color: var(--ink-2);
   text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav sup {
+  margin-left: 2px;
+  color: var(--signal, #e8541c);
+  font: 10px var(--mono);
 }
 
 .nav a:hover {
@@ -81,11 +254,19 @@ a {
 .pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border: 1px solid var(--line);
+  gap: 7px;
+  padding: 8px 14px;
   border-radius: 999px;
-  background: var(--paper);
+  background: var(--ink);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+.pill:hover {
+  background: #000;
 }
 
 /* hero */
@@ -399,5 +580,3 @@ a {
     display: none;
   }
 }
-
-

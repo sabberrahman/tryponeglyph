@@ -40,7 +40,12 @@ function hhmmss(t: number) {
 // (1 at rest, below zero while it rewinds), how far back it has gone (0 to -1), and the replay's progress
 export type TapeFrame = { now: number; dt: number; tape: number; back: number; p: number };
 
-export function mountMoody(button: HTMLElement, opts: { onFrame?: (f: TapeFrame) => void } = {}): () => void {
+// options: onFrame is told the tape every frame; replay: false makes a tap do nothing (the small
+// header copy is a link); reach scales how far the lens eyes can turn (a small copy needs more)
+export type MoodyOptions = { onFrame?: (f: TapeFrame) => void; replay?: boolean; reach?: number; listen?: boolean };
+// listen: this copy's timer answers Moody's voice, rewinding to the date of the line being said
+
+export function mountMoody(button: HTMLElement, opts: MoodyOptions = {}): () => void {
   const svg = button.querySelector("svg");
   if (!svg) return () => {};
 
@@ -85,7 +90,7 @@ export function mountMoody(button: HTMLElement, opts: { onFrame?: (f: TapeFrame)
     const glow = iris?.querySelector("circle");
     if (!iris || !socket || !glow) return [];
     const r = Number(glow.getAttribute("r")) / 0.7;
-    return [{ ring, iris, socket: socket as unknown as SVGGraphicsElement, reach: r * 0.24, ox: 0, oy: 0, turn: 0 }];
+    return [{ ring, iris, socket: socket as unknown as SVGGraphicsElement, reach: r * 0.24 * (opts.reach ?? 1), ox: 0, oy: 0, turn: 0 }];
   });
   const pointer = { x: 0, y: 0, on: false };
   const onMove = (e: PointerEvent) => {
@@ -124,6 +129,19 @@ export function mountMoody(button: HTMLElement, opts: { onFrame?: (f: TapeFrame)
   let hoverTarget = 0;
   let lastSeed = -1;
 
+  // the colons: hiding the top dot of each turns HH:MM:SS into a date, DD.MM.YY
+  const colonTops = all(".digits > g").flatMap((g) => {
+    const dots = g.querySelectorAll("rect");
+    return dots.length === 2 ? [dots[0]] : [];
+  });
+  let stamp: { digits: string; start: number; until: number } | null = null;
+  const onStamp = (e: Event) => {
+    const d = (e as CustomEvent<{ digits: string | null; ms: number }>).detail;
+    const now = performance.now();
+    stamp = d.digits ? { digits: d.digits, start: now, until: now + d.ms } : null;
+  };
+  if (opts.listen) window.addEventListener("moody:stamp", onStamp);
+
   const setClock = (str: string) => {
     for (let i = 0; i < digits.length; i++) {
       const d = digits[i];
@@ -145,7 +163,7 @@ export function mountMoody(button: HTMLElement, opts: { onFrame?: (f: TapeFrame)
   };
   const onEnter = () => (hoverTarget = 1);
   const onLeave = () => (hoverTarget = 0);
-  button.addEventListener("click", onClick);
+  if (opts.replay !== false) button.addEventListener("click", onClick);
   button.addEventListener("pointerenter", onEnter);
   button.addEventListener("pointerleave", onLeave);
 
@@ -195,7 +213,20 @@ export function mountMoody(button: HTMLElement, opts: { onFrame?: (f: TapeFrame)
         pulse = 0;
       }
     }
-    setClock(hhmmss(t));
+    // a dated line: the timer spins back fast, then holds the date while Moody speaks
+    let shown = hhmmss(t);
+    let isDate = false;
+    if (stamp && p < 0) {
+      const age = now - stamp.start;
+      if (now > stamp.until) stamp = null;
+      else if (age < 520 && !reduce) shown = hhmmss(live - Math.pow(age / 520, 2) * 86400 * 3);
+      else {
+        shown = stamp.digits;
+        isDate = true;
+      }
+    }
+    setClock(shown);
+    for (const c of colonTops) set(c, "opacity", isDate ? "0" : "1");
 
     const on = p >= 0 ? Math.sin(Math.PI * p) : 0;
     const moving = p >= 0 && !reduce;
@@ -298,6 +329,7 @@ export function mountMoody(button: HTMLElement, opts: { onFrame?: (f: TapeFrame)
   return () => {
     cancelAnimationFrame(raf);
     seen.disconnect();
+    window.removeEventListener("moody:stamp", onStamp);
     window.removeEventListener("pointermove", onMove);
     document.removeEventListener("mouseout", onOut);
     button.removeEventListener("click", onClick);

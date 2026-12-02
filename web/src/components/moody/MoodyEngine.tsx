@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect } from "react";
-import { mountMoody } from "./engine";
+import { type MoodyOptions, mountMoody } from "./engine";
 
-export default function MoodyEngine({ targetId }: { targetId: string }) {
+export default function MoodyEngine({ targetId, replay, reach, listen }: { targetId: string; replay?: boolean; reach?: number; listen?: boolean }) {
   useEffect(() => {
     const el = document.getElementById(targetId);
-    return el ? mountMoody(el) : undefined;
-  }, [targetId]);
+    const opts: MoodyOptions = { replay, reach, listen };
+    return el ? mountMoody(el, opts) : undefined;
+  }, [targetId, replay, reach, listen]);
 
   return null;
 }

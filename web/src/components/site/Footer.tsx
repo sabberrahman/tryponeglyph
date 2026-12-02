@@ -24,7 +24,7 @@ const COLUMNS = [
 
 export default function Footer() {
   return (
-    <footer className="foot">
+    <footer className="foot" data-moody-section="footer">
       <div className="foot-grid">
         <div className="team">
           <img src="/crest.png" alt="The Speedwagon Foundation crest" width={92} height={104} />
