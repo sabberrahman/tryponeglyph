@@ -1,3 +1,4 @@
+import { LogoMark } from "@/components/brand/Logo";
 import { LINKS } from "./links";
 import StoneWordmark from "./StoneWordmark";
 import TeamRow from "./TeamRow";
@@ -28,11 +29,10 @@ export default function Footer() {
       <div className="foot-grid">
         <div className="team">
           <img src="/crest.png" alt="The Speedwagon Foundation crest" width={92} height={104} />
-          <div>
+          <div className="team-id">
             <p className="team-name">Speedwagon Foundation</p>
-            <p className="team-line">Four of us, from four universities in Bangladesh.</p>
+            <TeamRow />
           </div>
-          <TeamRow />
         </div>
 
         {COLUMNS.map((col) => (
@@ -50,6 +50,7 @@ export default function Footer() {
 
         <div className="foot-col">
           <h2>poneglyph</h2>
+          <LogoMark className="foot-moody" />
           <p className="foot-tag">History, set in stone.</p>
           <a className="to-top" href="#">
             back to top

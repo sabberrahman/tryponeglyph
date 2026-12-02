@@ -53,6 +53,8 @@ Indicators and baselines are in [`docs/sdg.md`](docs/sdg.md).
 ## AI tools used
 
 - **Claude (Anthropic):** research assistance, drafting, and code for the mascot drawings and the landing page (art direction by the team).
+- **ChatGPT (OpenAI), with Sol 6.2 and Astra:** research and code.
+- **Codex (OpenAI):** code.
 
 ## License
 

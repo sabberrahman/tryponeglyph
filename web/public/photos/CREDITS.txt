@@ -1,0 +1,21 @@
+Hero polaroid photos (square crops, resized). All from Wikimedia Commons.
+
+line.webp  — "Garment factory in Bangladesh Women working" by Tareq Salahuddin, CC BY 2.0
+             https://commons.wikimedia.org/wiki/File:Garment_factory_in_Bangladesh_Women_working.jpg
+sewn.webp  — "Dress Shirt sewing in a RMG factory of Bangladesh" by Fahad Faisal, CC BY-SA 4.0
+             https://commons.wikimedia.org/wiki/File:Dress_Shirt_sewing_in_a_RMG_factory_of_Bangladesh.jpg
+port.webp  — "Stacking Intermodal container in Port of Chittagong (05)" by Roy Upam, CC BY-SA 4.0
+             https://commons.wikimedia.org/wiki/File:Stacking_Intermodal_container_in_Port_of_Chittagong_(05).jpg
+sea.webp   — "Container ship in Koper 2013" by Martin Dörsch, CC0
+             https://commons.wikimedia.org/wiki/File:Container_ship_in_Koper_2013.jpg
+machine.webp — JACK industrial lockstitch machine, product photo found at
+             https://apparelresources.com/wp-content/uploads/2018/03/Jack-Bangladesh.jpg
+             (background removed, outline added). NOT openly licensed — the rights belong to
+             JACK / the publisher. Get permission or swap it before public launch.
+sew.mp3    — 2s clip of "WWS TokyoJukiIndustrialSewingMachine.ogg" by Work With Sounds / Werstas,
+             CC BY 4.0, https://commons.wikimedia.org/wiki/File:WWS_TokyoJukiIndustrialSewingMachine.ogg
+
+Licenses: CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
+          CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+          CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ (these crops are shared under the same license)
+          CC0 https://creativecommons.org/publicdomain/zero/1.0/

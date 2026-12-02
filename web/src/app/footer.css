@@ -1,0 +1,297 @@
+/* Moody in the nav, and the stone footer. The footer keeps its own tokens so it looks the same
+   on any page around it. */
+.moody-head {
+  display: block;
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 10px;
+  -webkit-tap-highlight-color: transparent;
+  /* the stone below the chin fades out instead of being cut */
+  -webkit-mask-image: linear-gradient(to bottom, #000 92%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 92%, transparent 100%);
+}
+
+.moody-head:focus-visible {
+  outline: 2px solid #19c37d;
+  outline-offset: 3px;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.foot {
+  --bg: #eceef3;
+  --paper: #f6f7fa;
+  --ink: #1d2230;
+  --ink-2: #444b5c;
+  --mute: #767e8f;
+  --line: #d6dae3;
+  --ring: #6d7cff;
+  --glow: #5fe0d0;
+  --glow-hot: #eafffb;
+  --sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --gutter: clamp(16px, 4vw, 40px);
+  --max: 1120px;
+  color: var(--ink);
+  font: 16px/1.45 var(--sans);
+}
+
+.foot a {
+  color: inherit;
+}
+
+.foot {
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  padding: 40px var(--gutter) 0;
+  overflow: hidden;
+}
+
+.foot-grid {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px 24px;
+}
+
+@media (min-width: 820px) {
+  .foot-grid {
+    grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+  }
+}
+
+.team {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+@media (min-width: 820px) {
+  .team {
+    grid-column: auto;
+  }
+}
+
+.team img {
+  width: 76px;
+  height: auto;
+  filter: drop-shadow(0 8px 10px rgba(30, 30, 80, 0.25));
+}
+
+.team-name {
+  margin: 0;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.015em;
+}
+
+.team-line {
+  margin: 4px 0 0;
+  color: var(--ink-2);
+  font-size: 14px;
+  max-width: 26ch;
+}
+
+
+/* the team: four small stones with our initials cut in */
+.team {
+  flex-wrap: wrap;
+}
+
+.team-row {
+  flex-basis: 100%;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 360px;
+}
+
+.mate {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.mate-stone {
+  width: 54px;
+  height: 54px;
+  overflow: visible;
+}
+
+.mate-cut,
+.mate-glow {
+  font: 700 18px var(--sans);
+  letter-spacing: 0.02em;
+}
+
+.mate-cut {
+  fill: #4a5265;
+}
+
+.mate-glow {
+  fill: #eafffb;
+  opacity: 0;
+  filter: drop-shadow(0 0 3px rgba(143, 245, 230, 0.95));
+  transition: opacity 0.25s;
+}
+
+.mate:hover .mate-glow {
+  opacity: 0.95;
+}
+
+.mate-name {
+  color: var(--ink-2);
+  font-size: 12.5px;
+  line-height: 1.25;
+}
+
+.foot-col h2 {
+  margin: 0 0 12px;
+  color: var(--mute);
+  font: 12px var(--mono);
+  font-weight: 400;
+}
+
+.foot-col ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.foot-col a {
+  color: var(--ink-2);
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.foot-col a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.foot-tag {
+  margin: 0 0 12px;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+.to-top {
+  font: 12px var(--mono);
+}
+
+
+/* the footer scene: the stone in its ruins, edge to edge at the foot of the page */
+.slab-wrap {
+  position: relative;
+  margin: 32px calc(-1 * var(--gutter)) 0;
+}
+
+.slab {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1360 / 560;
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: hidden;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.slab:focus-visible {
+  outline-offset: -4px;
+}
+
+.sc {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* the two layers that change on a replay get their own surface, so the still ones never repaint */
+.sc-stone,
+.sc-live {
+  will-change: transform;
+}
+
+/* the moment time stops: a wave that inverts everything behind it */
+.timestop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  clip-path: circle(0px at 50% 50%);
+  -webkit-backdrop-filter: invert(1) hue-rotate(180deg) contrast(1.1);
+  backdrop-filter: invert(1) hue-rotate(180deg) contrast(1.1);
+}
+
+.timestop-ring {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 22px rgba(143, 245, 230, 0.8), inset 0 0 16px rgba(143, 245, 230, 0.55);
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.scene-fine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(5px, 1.1vw, 16px);
+  margin: 0;
+  padding: 0 12px;
+  text-align: center;
+  color: var(--mute);
+  font: clamp(10px, 2.5vw, 12px) var(--mono);
+  pointer-events: none;
+}
+
+@media (max-width: 520px) {
+  .scene-fine span {
+    display: none;
+  }
+}
+
+.foot-moody {
+  width: 44px;
+  height: 52px;
+  margin: 0 0 8px -4px;
+}
+
+/* the team: the crest, and beside it two rows: our name, then the four of us */
+.team {
+  flex-wrap: nowrap;
+}
+
+.team img {
+  width: 76px;
+}
+
+.team-id {
+  display: grid;
+  gap: 12px;
+}
+
+.team-id .team-row {
+  flex-basis: auto;
+  margin: 0;
+  gap: 8px;
+}

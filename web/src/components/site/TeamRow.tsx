@@ -43,7 +43,7 @@ export default function TeamRow() {
         </defs>
       </svg>
       {TEAM.map((m) => (
-        <li key={m.name} className="mate">
+        <li key={m.name} className="mate" title={m.name}>
           <svg viewBox="0 0 64 64" className="mate-stone" aria-hidden="true">
             <ellipse cx="34" cy="60" rx="22" ry="3" fill="#10131c" opacity=".25" />
             <circle cx="32" cy="31" r="28" fill="url(#tm-stone)" filter="url(#tm-rock)" />
@@ -57,7 +57,7 @@ export default function TeamRow() {
               {m.initials}
             </text>
           </svg>
-          <span className="mate-name">{m.name}</span>
+          <span className="sr-only">{m.name}</span>
         </li>
       ))}
     </ul>
