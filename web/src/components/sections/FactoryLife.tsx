@@ -85,7 +85,7 @@ export function FactoryLife() {
 
       <div className="mx-auto mt-6 grid max-w-[1180px] gap-x-14 px-5 sm:px-6 lg:grid-cols-[0.85fr_1.15fr]">
         {/* the factory stays put while the story scrolls past it */}
-        <div className="life-sticky sticky top-[80px] z-10 -mx-5 bg-paper px-5 pb-2 lg:self-start lg:top-0 lg:col-start-2 lg:row-start-1 lg:mx-0 lg:flex lg:h-svh lg:items-center lg:bg-transparent lg:px-0 lg:pb-0">
+        <div className="life-sticky sticky top-[72px] z-10 -mx-5 bg-paper px-5 pb-2 lg:self-start lg:top-0 lg:col-start-2 lg:row-start-1 lg:mx-0 lg:flex lg:h-svh lg:items-center lg:bg-transparent lg:px-0 lg:pb-0">
           <div className="life-stage relative w-full py-2 lg:py-8" data-step={step}>
             <span className="life-noise absolute -inset-6" aria-hidden />
             <div className="life-model relative mx-auto aspect-[890/664] w-full max-lg:max-h-[42svh] max-lg:w-auto">

@@ -424,6 +424,21 @@ body {
   .nav-bar {
     grid-template-columns: 1fr auto;
   }
+  /* phones: a solid pill (a live blur over the 3D factory costs every frame) */
+  .nav-bar.is-pill {
+    margin-top: max(12px, env(safe-area-inset-top));
+    background: rgba(255, 255, 255, 0.97);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  /* the story's text scrolls up behind the nav: cover it above the sticky factory */
+  .life-sticky::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 100% 0;
+    height: 72px;
+    background: var(--paper);
+  }
 }
 
 .nav-logo {
@@ -521,6 +536,10 @@ body {
 .life-poster { transition: opacity 0.25s ease; }
 .life-stage[data-step="leave"] .life-canvas { filter: grayscale(0.75) brightness(0.95); opacity: 0.75; }
 .life-stage[data-step="blind"] .life-canvas { filter: blur(7px) grayscale(1); opacity: 0.55; }
+@media (pointer: coarse) {
+  /* a blur over a live canvas is the costliest thing on a phone; grey and faded says it too */
+  .life-stage[data-step="blind"] .life-canvas { filter: grayscale(1); opacity: 0.4; }
+}
 .life-stage[data-step="shut"] .life-canvas { filter: saturate(0.75); }
 .life-front { pointer-events: none; }
 .life-canvas canvas { cursor: grab; }

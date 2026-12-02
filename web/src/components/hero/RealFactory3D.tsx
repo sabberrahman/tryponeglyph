@@ -117,6 +117,24 @@ function Fit() {
   return null;
 }
 
+/** on phones: draw 30 frames a second by hand instead of every screen refresh */
+function Ticker({ fps }: { fps: number }) {
+  const advance = useThree((s) => s.advance);
+  useEffect(() => {
+    let raf = 0;
+    let last = 0;
+    const loop = (t: number) => {
+      raf = requestAnimationFrame(loop);
+      if (t - last < 1000 / fps - 2) return;
+      last = t;
+      advance(t);
+    };
+    raf = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(raf);
+  }, [advance, fps]);
+  return null;
+}
+
 function Ready({ onReady }: { onReady?: () => void }) {
   useEffect(() => {
     onReady?.();
@@ -125,16 +143,32 @@ function Ready({ onReady }: { onReady?: () => void }) {
 }
 
 export default function RealFactory3D({ step, onReady }: { step: FactoryStep; onReady?: () => void }) {
-  // on phones a drag should scroll the page, so there the model only turns by itself
-  const [fine, setFine] = useState(false);
+  // on phones a drag should scroll the page, so there the model only turns by itself; phones also draw
+  // at 30 fps, at a lower resolution, with smaller shadows. Nothing is drawn while it's off screen.
+  const [fine] = useState(() => window.matchMedia("(pointer: fine)").matches);
+  const box = useRef<HTMLDivElement>(null);
+  const [seen, setSeen] = useState(false);
   useEffect(() => {
-    setFine(window.matchMedia("(pointer: fine)").matches);
     useGLTF.preload(BROKEN);
+    const el = box.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { rootMargin: "120px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
   const shut = step === "shut";
 
   return (
-    <Canvas shadows camera={{ fov: 24, near: 1, far: 1200 }} dpr={[1, 1.75]} gl={{ antialias: true, alpha: true, toneMappingExposure: 1.05 }} style={{ touchAction: fine ? "none" : "pan-y" }}>
+    <div ref={box} className="h-full w-full">
+    <Canvas
+      frameloop={seen && fine ? "always" : "never"}
+      shadows
+      camera={{ fov: 24, near: 1, far: 1200 }}
+      dpr={fine ? [1, 1.75] : [1, 1.25]}
+      gl={{ antialias: fine, alpha: true, toneMappingExposure: 1.05, powerPreference: "high-performance" }}
+      style={{ touchAction: fine ? "none" : "pan-y" }}
+    >
+      {seen && !fine && <Ticker fps={30} />}
       <Fit />
       <hemisphereLight args={["#eef3ff", "#d6cfc2", 1.1]} />
       <directionalLight
@@ -142,7 +176,7 @@ export default function RealFactory3D({ step, onReady }: { step: FactoryStep; on
         intensity={2.6}
         color="#fff3e2"
         castShadow
-        shadow-mapSize={[2048, 2048]}
+        shadow-mapSize={fine ? [2048, 2048] : [1024, 1024]}
         shadow-camera-left={-70}
         shadow-camera-right={70}
         shadow-camera-top={70}
@@ -162,10 +196,12 @@ export default function RealFactory3D({ step, onReady }: { step: FactoryStep; on
           <Broken visible={shut} />
         </Suspense>
         <Ready onReady={onReady} />
-        <ContactShadows position={[0, -0.25, 0]} scale={130} blur={2.8} opacity={0.35} far={30} />
+        {/* the ground shadow only redraws for a few seconds after each step, while the van and gates move */}
+        <ContactShadows key={step} frames={150} position={[0, -0.25, 0]} scale={130} blur={2.8} opacity={0.35} far={30} />
       </Suspense>
       <OrbitControls enableZoom={false} enablePan={false} enableRotate={fine} autoRotate autoRotateSpeed={0.35} minPolarAngle={0.95} maxPolarAngle={1.32} target={[0, 8, 0]} makeDefault />
     </Canvas>
+    </div>
   );
 }
 

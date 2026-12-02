@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   description,
   openGraph: { title, description, siteName: "poneglyph", type: "website", locale: "en_US", alternateLocale: ["bn_BD"] },
   twitter: { card: "summary_large_image", title, description },
-  icons: { icon: "/favicon-factory-64.png", apple: "/favicon-factory-180.png" },
+  icons: { icon: "/favicon-64.png", apple: "/favicon-180.png" },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
