@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>poneglyph · our team brief</title>
+<meta name="description" content="What Poneglyph is, what we believe, and how we say it.">
+<link rel="icon" href="../web/public/favicon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Geist+Mono&family=Hind+Siliguri:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f5f3; --bg2:#ececea; --fg:#141413; --fg2:#5d5d59; --fg3:#9a9a95; --rule:#e3e2dd;
+  --hot:#ee5b23; --hot2:#d24b16; --hot-bg:#fdeee6;
+  --serif:"Instrument Serif",Georgia,serif; --sans:"Inter",ui-sans-serif,system-ui,sans-serif; --mono:"Geist Mono",ui-monospace,Menlo,monospace; --bn:"Hind Siliguri",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:62px;-webkit-text-size-adjust:100%}
+body{font:400 16px/1.55 var(--sans);color:var(--fg);background:var(--bg) radial-gradient(circle at 1px 1px,rgba(20,20,19,.09) 1px,transparent 1.4px) 0 0/24px 24px;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+.box{width:min(1040px,100%);margin-inline:auto;padding-inline:18px}
+.panel{background:#fff;border-radius:16px;box-shadow:0 0 0 1px var(--rule),0 18px 32px -28px rgba(20,20,19,.5)}
+.mono{font:12px/1.3 var(--mono);color:var(--fg3)}
+.cite{font:11px/1 var(--mono);color:var(--fg3);text-decoration:none;white-space:nowrap}
+.cite:hover{color:var(--hot)}
+em{font-style:italic;color:var(--hot)}
+
+.top{position:sticky;top:0;z-index:5;background:rgba(245,245,243,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.top .box{display:flex;align-items:center;gap:14px;height:54px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;flex:none}
+.logo img{height:22px;width:auto;image-rendering:pixelated}
+.logo span{font:400 22px/1 var(--serif)}
+.jump{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 16px),transparent)}
+.jump::-webkit-scrollbar{display:none}
+.jump a{flex:none;text-decoration:none;font-size:13.5px;color:var(--fg2);padding:6px 10px;border-radius:999px}
+.jump a:hover,.jump a.here{color:var(--fg);background:#fff;box-shadow:0 0 0 1px var(--rule)}
+.jump a.out{color:var(--hot2);font-weight:500}
+
+.part{padding:64px 0;border-top:1px solid var(--rule)}
+.eyebrow{font:italic 400 22px/1 var(--serif);color:var(--hot)}
+.title{margin-top:8px;max-width:860px;font:400 clamp(30px,5vw,50px)/1.04 var(--serif);letter-spacing:-.02em}
+
+/* opening */
+.open{padding:58px 0 50px}
+.open h1{max-width:860px;font:400 clamp(42px,7.4vw,86px)/.98 var(--serif);letter-spacing:-.025em}
+.open p{margin-top:18px;max-width:600px;font-size:18.5px;color:var(--fg2)}
+.open p b{color:var(--fg);font-weight:600}
+.open .bn{margin-top:10px;font:500 17px/1.5 var(--bn);color:var(--fg)}
+.three{margin-top:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:780px}
+.three .panel{padding:14px 16px}
+.three b{display:block;font:italic 400 24px/1 var(--serif);color:var(--hot)}
+.three span{display:block;margin-top:6px;font-size:14.5px;line-height:1.4;color:var(--fg2)}
+@media (max-width:640px){.three{grid-template-columns:1fr}}
+
+/* problem */
+.nums{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--rule)}
+.nums div{padding:18px 14px;border-left:1px solid var(--rule)}
+.nums div:first-child{border-left:0}
+.nums b{display:block;font:400 42px/1 var(--serif)}
+.nums span{display:block;margin:6px 0 8px;font-size:13.5px;color:var(--fg2);line-height:1.35}
+@media (max-width:640px){.nums{grid-template-columns:1fr}.nums div{border-left:0;border-top:1px solid var(--rule)}.nums div:first-child{border-top:0}}
+.more{margin-top:14px;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:#141413;color:#fff;text-decoration:none;font:500 14px/1 var(--sans)}
+.more:hover{background:var(--hot)}
+
+/* do / don't */
+.two{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two .panel{padding:18px 20px}
+.two h3{font:italic 400 24px/1 var(--serif)}
+.two ul{list-style:none;margin-top:10px;display:grid;gap:8px;font-size:15px}
+.two li{display:flex;gap:10px;line-height:1.4}
+.yes h3{color:var(--hot)} .yes li::before{content:"✓";color:var(--hot);font-weight:600}
+.no h3{color:var(--fg3)} .no li{color:var(--fg2)} .no li::before{content:"×";color:var(--fg3)}
+@media (max-width:720px){.two{grid-template-columns:1fr}}
+
+/* for whom */
+.for{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.for .panel{padding:18px}
+.for h3{margin-top:6px;font:400 24px/1.1 var(--serif)}
+.for p{margin-top:6px;font-size:14.5px;color:var(--fg2)}
+.for .q{margin-top:12px;font:italic 400 19px/1.25 var(--serif);color:var(--hot)}
+@media (max-width:760px){.for{grid-template-columns:1fr}}
+
+/* beliefs */
+.rules{margin-top:22px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.rules .panel{padding:16px}
+.rules b{display:block;font:400 22px/1.1 var(--serif);color:var(--hot)}
+.rules span{display:block;margin-top:6px;font-size:13.5px;color:var(--fg2);line-height:1.4}
+@media (max-width:820px){.rules{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.rules{grid-template-columns:1fr}}
+
+/* pitch */
+.pitch{margin-top:22px;padding:22px}
+.pitch .line{font:400 30px/1.15 var(--serif)}
+.pitch blockquote{margin-top:14px;border-left:2px solid var(--hot);padding-left:14px;font-size:15.5px;line-height:1.6;color:var(--fg2)}
+.pitch button{margin-top:14px;border:0;cursor:pointer;padding:10px 16px;border-radius:999px;background:#141413;color:#f5f5f3;font:500 14px/1 var(--sans)}
+.words{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.words .panel{padding:18px 20px}
+.words h3{font:500 14px/1 var(--sans);color:var(--fg2)}
+.words ul{list-style:none;margin-top:10px;display:grid;gap:6px;font-size:15px}
+.words .say li::before{content:"“";color:var(--hot);margin-right:2px}
+.words .say li::after{content:"”";color:var(--hot)}
+.words .not li{color:var(--fg2);text-decoration:line-through;text-decoration-color:rgba(238,91,35,.55)}
+@media (max-width:720px){.words{grid-template-columns:1fr}}
+
+/* rivals */
+.scroll{margin-top:22px;overflow-x:auto;border-radius:16px;background:#fff;box-shadow:0 0 0 1px var(--rule);-webkit-overflow-scrolling:touch}
+table{width:100%;min-width:760px;border-collapse:collapse;font-size:13.5px}
+th,td{padding:11px 10px;border-top:1px solid var(--rule);text-align:center;vertical-align:middle}
+thead th{border-top:0;background:var(--bg);font:500 12px/1.3 var(--mono);color:var(--fg2)}
+th:first-child,td:first-child{position:sticky;left:0;z-index:1;min-width:175px;text-align:left;background:#fff;box-shadow:1px 0 0 var(--rule)}
+thead th:first-child{background:var(--bg)}
+td:first-child b{display:block;font-weight:600}
+td:first-child span{display:block;font-size:12px;line-height:1.3;color:var(--fg3)}
+td.p{font:12px/1.35 var(--mono);color:var(--fg2)}
+.o,.h,.f{display:inline-block;width:14px;height:14px;border-radius:50%}
+.f{background:#141413}
+.h{background:linear-gradient(90deg,#141413 50%,transparent 50%);box-shadow:inset 0 0 0 1.5px #141413}
+.o{box-shadow:inset 0 0 0 1.5px var(--fg3)}
+tr.us td,tr.us td:first-child{background:var(--hot-bg)}
+tr.us .f{background:var(--hot)}
+tr.us td:first-child b{color:var(--hot2)}
+.legend{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:12.5px;color:var(--fg2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.shine{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.shine .panel{padding:18px 20px}
+.shine h3{font:italic 400 24px/1 var(--serif);color:var(--hot)}
+.shine .lose h3{color:var(--fg3)}
+.shine ol{margin-top:10px;padding-left:20px;display:grid;gap:8px;font-size:14.5px}
+.shine li{line-height:1.45}
+.shine li b{font-weight:600}
+@media (max-width:760px){.shine{grid-template-columns:1fr}}
+.why{margin-top:12px;padding:18px 20px}
+.why h3{font:500 14px/1 var(--sans);color:var(--fg2)}
+.mini{margin-top:10px;display:grid;grid-template-columns:1.5fr repeat(3,1fr);font-size:13.5px;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px var(--rule)}
+.mini div{padding:9px 10px;border-top:1px solid var(--rule);text-align:center}
+.mini div:nth-child(4n+1){text-align:left}
+.mini div:nth-child(-n+4){border-top:0;font:500 12px/1.3 var(--mono);color:var(--fg2);background:var(--bg)}
+.mini .us{background:var(--hot-bg);color:var(--hot2);font-weight:600}
+@media (max-width:520px){.mini{font-size:12px}.mini div{padding:8px 6px}}
+
+/* the build */
+.lede{margin-top:12px;max-width:640px;color:var(--fg2);font-size:16.5px}
+.planned{display:inline-block;margin-left:8px;vertical-align:middle;padding:3px 9px;border-radius:999px;background:var(--hot-bg);color:var(--hot2);font:500 12px/1.3 var(--mono)}
+.fleet{margin-top:22px;padding:20px;border-radius:16px;background:#141413;color:#f5f5f3}
+.fleet .head{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:flex-end}
+.fleet .head b{display:block;font:400 48px/1 var(--serif)}
+.fleet .head div:nth-child(2) b{color:#ff8a57}
+.fleet .head span{font-size:13px;color:rgba(245,245,243,.65)}
+.rows{margin-top:16px;display:grid;gap:10px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center}
+.row .lab{font:12px/1.35 var(--mono);color:rgba(245,245,243,.7)}
+.row .lab b{color:#f5f5f3;font-weight:400}
+.dots{display:flex;flex-wrap:wrap;gap:3px}
+.dots i{width:8px;height:8px;border-radius:2px;background:rgba(245,245,243,.14)}
+.dots i.on{background:#ff8a57;box-shadow:0 0 6px rgba(255,138,87,.5);animation:blink 3.2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.55}}
+@media (max-width:560px){.row{grid-template-columns:1fr;gap:6px}}
+.pipe{margin-top:18px;display:grid;grid-template-columns:1fr 26px 1.4fr 26px 1fr;align-items:stretch}
+.pipe>div:not(.arr){padding:14px;border-radius:12px;background:rgba(245,245,243,.07);box-shadow:inset 0 0 0 1px rgba(245,245,243,.12)}
+.pipe h4{font:italic 400 20px/1 var(--serif);color:#ff8a57}
+.pipe p{margin-top:6px;font-size:13.5px;line-height:1.45;color:rgba(245,245,243,.75)}
+.pipe .ag{margin-top:6px;display:grid;gap:5px;font-size:13.5px}
+.pipe .ag b{font-weight:600;color:#fff}
+.pipe .ag span{color:rgba(245,245,243,.7)}
+.pipe .arr{display:flex;align-items:center;justify-content:center;font:16px/1 var(--mono);color:rgba(245,245,243,.45)}
+@media (max-width:820px){.pipe{grid-template-columns:1fr}.pipe .arr{padding:6px 0;transform:rotate(90deg)}}
+.steps5{margin-top:14px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.steps5 li{list-style:none;padding-top:12px;border-top:2px solid var(--hot);font-size:14px;line-height:1.4}
+.steps5 .d{display:block;margin-bottom:6px;font:12px/1 var(--mono);color:var(--fg3)}
+.steps5 b{display:block}
+.steps5 span{color:var(--fg2);font-size:13.5px}
+@media (max-width:820px){.steps5{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.steps5{grid-template-columns:1fr}}
+
+/* the deck */
+.pick{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--hot);color:#fff;font:500 12px/1.3 var(--mono);white-space:nowrap}
+.chip{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--bg);box-shadow:0 0 0 1px var(--rule);font:12px/1.35 var(--mono);white-space:nowrap}
+.themes{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.themes .panel{padding:16px}
+.themes h3{font:italic 400 22px/1.1 var(--serif)}
+.themes p{margin-top:6px;font-size:14px;color:var(--fg2)}
+.themes .best{box-shadow:0 0 0 2px var(--hot)}
+.themes .pick{margin-top:10px}
+@media (max-width:760px){.themes{grid-template-columns:1fr}}
+.slides{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.slide{overflow:hidden}
+.slide .bar{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--rule)}
+.slide .bar .chip{margin-left:auto}
+.slide .body{padding:14px 16px 16px}
+.slide .nut{font:400 22px/1.2 var(--serif)}
+.slide p{margin-top:6px;font-size:14px;color:var(--fg2)}
+.slide p b{color:var(--fg);font-weight:600}
+.slide .sane{margin-top:8px;font-size:13px;color:var(--fg3)}
+@media (max-width:760px){.slides{grid-template-columns:1fr}}
+
+/* the video */
+.tabs{margin-top:22px;display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{border:0;cursor:pointer;padding:9px 14px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--rule);font:500 14px/1.2 var(--sans);color:var(--fg2)}
+.tabs button[aria-selected="true"]{background:#141413;color:#fff;box-shadow:none}
+.tabs .pick{margin-left:6px;padding:2px 7px;font-size:11px}
+.concept{display:none;margin-top:12px}
+.concept.on{display:block}
+.concept .idea{padding:16px 18px;font-size:15px;color:var(--fg2)}
+.concept .idea b{color:var(--fg)}
+.beats{margin-top:10px;display:grid;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px var(--rule)}
+.beat{display:grid;grid-template-columns:120px 1fr 1fr;background:#fff;border-top:1px solid var(--rule)}
+.beat:first-child{border-top:0}
+.beat>div{padding:13px 15px;font-size:14px;line-height:1.45}
+.beat .t{font:12px/1.4 var(--mono);color:var(--hot2)}
+.beat .t b{display:block;margin-top:3px;font:italic 400 19px/1.1 var(--serif);color:var(--fg)}
+.beat .say{border-left:1px solid var(--rule);font:400 17px/1.35 var(--serif)}
+.beat .say .bnl{font:500 15px/1.5 var(--bn)}
+.beat.demo{background:var(--hot-bg)}
+@media (max-width:760px){.beat{grid-template-columns:1fr}.beat .say{border-left:0;padding-top:0}.beat .t{padding-bottom:0}}
+.flow5{margin-top:12px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.flow5 .panel{padding:12px;font-size:13.5px;line-height:1.4}
+.flow5 b{display:block;margin-top:4px;font-weight:600}
+.flow5 span:last-child{color:var(--fg2)}
+@media (max-width:820px){.flow5{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.flow5{grid-template-columns:1fr}}
+.musts{margin-top:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.musts .panel{padding:14px}
+.musts b{display:block;font:400 22px/1.1 var(--serif);color:var(--hot)}
+.musts span{display:block;margin-top:4px;font-size:13.5px;line-height:1.35;color:var(--fg2)}
+@media (max-width:760px){.musts{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){.dots i.on{animation:none}}
+
+.end{padding:44px 0 64px;border-top:1px solid var(--rule);text-align:center}
+.end img{width:64px;height:auto}
+.end p{margin-top:8px;font:italic 400 30px/1 var(--serif);color:var(--hot)}
+.end small{display:block;margin-top:8px;font:12px/1 var(--mono);color:var(--fg3)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="box">
+  <a class="logo" href="#start"><img src="../web/public/logo-mark.png" alt=""><span>poneglyph</span></a>
+  <nav class="jump">
+    <a href="#problem">the problem</a><a href="#what">what we do</a><a href="#for">who it's for</a><a href="#rivals">rivals</a><a href="#build">what we build</a><a href="#deck">the deck</a><a href="#video">the video</a><a href="#believe">what we believe</a><a href="#pitch">the pitch</a><a href="market-research.html" class="out">market research ↗</a>
+  </nav>
+</div></header>
+
+<section class="open" id="start"><div class="box">
+  <div class="eyebrow">our team brief</div>
+  <h1>every bangladeshi garment factory, <em>in plain sight</em>.</h1>
+  <p><b>poneglyph</b> keeps a record of every bangladeshi garment factory that nobody can rewrite: who kept running, who caused a delay, and how each one answered. <b>history, set in stone.</b></p>
+  <p class="bn">প্রতিটা ফ্যাক্টরির সত্যি ইতিহাস, পাথরে লেখা।</p>
+  <div class="three">
+    <div class="panel"><b>hear first</b><span>when trouble hits its area, the factory hears first, in bangla</span></div>
+    <div class="panel"><b>show the truth</b><span>buyers see which factories are running, not "bangladesh is risky"</span></div>
+    <div class="panel"><b>set in stone</b><span>what happened and who caused it, kept for good</span></div>
+  </div>
+</div></section>
+
+<section class="part" id="problem"><div class="box">
+  <div class="eyebrow">the problem</div>
+  <h2 class="title">bangladesh doesn't lose orders for lack of factories. it loses them for lack of <em>proof</em>.</h2>
+  <div class="nums">
+    <div><b>$254m</b><span>of orders left in 1–18 nov 2026, mostly to india</span><a class="cite" href="https://www.brecorder.com/news/40451042/global-fashion-brands-shift-orders-from-bangladesh-to-india-amid-unrest" target="_blank" rel="noreferrer">business recorder ↗</a></div>
+    <div><b>3 in 4</b><span>factories were running on 1 nov: 529 of 2,134 disrupted</span><a class="cite" href="https://www.maritimegateway.com/wage-protests-disrupt-529-bangladesh-garment-factories-as-government-forms-pay-board/" target="_blank" rel="noreferrer">maritime gateway ↗</a></div>
+    <div><b>60.1%</b><span>of the time, buyers met their own deadlines. factories still pay for every late shipment</span><a class="cite" href="https://cascale.org/wp-content/uploads/2025/11/Cascale-BBPPI-Report-11-2025.pdf" target="_blank" rel="noreferrer">better buying 2025 ↗</a></div>
+  </div>
+  <a class="more" href="market-research.html">read the market research →</a>
+</div></section>
+
+<section class="part" id="what"><div class="box">
+  <div class="eyebrow">what we do</div>
+  <h2 class="title">we don't fix the gas. we make sure <em>the truth travels first</em>.</h2>
+  <div class="two">
+    <div class="panel yes"><h3>we do</h3><ul>
+      <li>watch gas, power, floods and the news around every factory</li>
+      <li>tell the factory first, in bangla</li>
+      <li>show buyers which factories are running today</li>
+      <li>keep a record nobody can rewrite</li>
+      <li>replay what really happened, any month</li>
+    </ul></div>
+    <div class="panel no"><h3>we don't</h3><ul>
+      <li>fix gas, power or the port</li>
+      <li>take sides between buyer and factory</li>
+      <li>lend money or sell clothes</li>
+      <li>let anyone edit the past, us included</li>
+      <li>collect personal data</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="part" id="for"><div class="box">
+  <div class="eyebrow">who it's for</div>
+  <h2 class="title">one record. <em>three readers</em>.</h2>
+  <div class="for">
+    <div class="panel"><span class="mono">buyers · buying houses</span><h3>know before you order</h3><p>which factories are running, and how each one handled its last shock.</p><p class="q">"can this factory deliver?"</p></div>
+    <div class="panel"><span class="mono">factories</span><h3>free, forever</h3><p>hear first, answer once, and let the record win orders back.</p><p class="q">"we kept running. here's the proof."</p></div>
+    <div class="panel"><span class="mono">banks · later</span><h3>something to lend against</h3><p>a delivery history, checked, before the money moves.</p><p class="q">"does this factory ship on time?"</p></div>
+  </div>
+</div></section>
+
+<section class="part" id="rivals"><div class="box">
+  <div class="eyebrow">market + rivals</div>
+  <h2 class="title">everyone owns a slice. nobody owns <em>delivery</em> in bangladesh.</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>who</th><th>sees each bd factory</th><th>delivery vs promised date</th><th>factory answers back</th><th>neutral across buyers</th><th>bangla + local feeds</th><th>price</th></tr></thead>
+    <tbody id="rivalrows"></tbody>
+  </table></div>
+  <div class="legend"><span><i class="f"></i>yes</span><span><i class="h"></i>partly</span><span><i class="o"></i>no</span><span>category level, checked dec 2026 · scroll sideways on a phone →</span></div>
+  <div class="shine">
+    <div class="panel"><h3>where we shine</h3><ol id="shine"></ol></div>
+    <div class="panel lose"><h3>where they beat us, and our answer</h3><ol id="lose"></ol></div>
+  </div>
+  <div class="panel why"><h3>why poneglyph, in four rows</h3>
+    <div class="mini">
+      <div></div><div>global risk tools</div><div>buyer portals</div><div class="us">poneglyph</div>
+      <div>sees one gazipur factory today</div><div>×</div><div>only theirs</div><div class="us">✓</div>
+      <div>the factory can answer back</div><div>esg forms only</div><div>per portal</div><div class="us">✓ in bangla</div>
+      <div>one record every buyer trusts</div><div>×</div><div>×</div><div class="us">✓</div>
+      <div>built for a buying house budget</div><div>×</div><div>×</div><div class="us">✓</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="part" id="build"><div class="box">
+  <div class="eyebrow">what we're building <span class="planned">the plan</span></div>
+  <h2 class="title">a fleet of agents that never stop reading. <em>one record</em> out.</h2>
+  <p class="lede">every public source gets its own collector agent, on its own clock. four thinking agents turn what they bring into one record nobody can rewrite.</p>
+  <div class="fleet">
+    <div class="head">
+      <div><b>465</b><span>public sources mapped, one collector each</span></div>
+      <div><b>292</b><span>reachable when we checked</span></div>
+      <div><b>173</b><span>publish daily or faster</span></div>
+    </div>
+    <div class="rows" id="rows"></div>
+    <div class="pipe">
+      <div><h4>in</h4><p>gas and power reports, port and flood bulletins, bangla and english news, factory registries, safety lists, customs records.</p></div>
+      <div class="arr">→</div>
+      <div><h4>four thinking agents</h4><div class="ag">
+        <div><b>reader</b> <span>· bangla and english news, notices</span></div>
+        <div><b>matcher</b> <span>· event → factory, by place</span></div>
+        <div><b>forecaster</b> <span>· which orders slip</span></div>
+        <div><b>verifier</b> <span>· claims vs records</span></div>
+      </div></div>
+      <div class="arr">→</div>
+      <div><h4>the record</h4><p>append-only. it can't be rewritten, by anyone.</p></div>
+    </div>
+  </div>
+  <ol class="steps5">
+    <li><span class="d">step 1</span><b>data in</b><span>every source, one id per factory</span></li>
+    <li><span class="d">step 2</span><b>the reader</b><span>news and notices become events</span></li>
+    <li><span class="d">step 3</span><b>hear first</b><span>the bangla alert, and the factory's answer</span></li>
+    <li><span class="d">step 4</span><b>the buyer's view</b><span>who's running, and replay</span></li>
+    <li><span class="d">step 5</span><b>the report</b><span>"can this factory deliver?"</span></li>
+  </ol>
+</div></section>
+
+<section class="part" id="deck"><div class="box">
+  <div class="eyebrow">the deck · 7 slides</div>
+  <h2 class="title">go <em>nutty</em> on the look. stay sober on the numbers.</h2>
+  <div class="themes">
+    <div class="panel best"><h3>fog of war</h3><p>a strategy game. bangladesh under fog, rivals as a character select, the build as a tech tree, the launch as a campaign map.</p><span class="pick">our pick</span></div>
+    <div class="panel"><h3>the stone</h3><p>every slide a carved tablet. numbers cut into rock, cracks that glow orange. the last slide: "set in stone".</p></div>
+    <div class="panel"><h3>the replay tape</h3><p>every slide a frame of november on tape: rec dot, timestamp, scan lines. the last one fast-forwards.</p></div>
+  </div>
+  <div class="slides" id="slides"></div>
+</div></section>
+
+<section class="part" id="video"><div class="box">
+  <div class="eyebrow">the video · 3 minutes</div>
+  <h2 class="title">one buyer. forty factories. <em>three minutes</em>.</h2>
+  <p class="lede">big words, quick cuts, the real product on screen. three takes; we shoot one.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="concepts"></div>
+  <div class="flow5">
+    <div class="panel"><span class="mono">1</span><b>script</b><span>one page, the source of truth</span></div>
+    <div class="panel"><span class="mono">2</span><b>screens</b><span>one animated screen per beat</span></div>
+    <div class="panel"><span class="mono">3</span><b>4k capture</b><span>silent clips, a still half-second at each end</span></div>
+    <div class="panel"><span class="mono">4</span><b>editor guide</b><span>in and out points, every voice line timed</span></div>
+    <div class="panel"><span class="mono">5</span><b>edit</b><span>voice, music, sound, together</span></div>
+  </div>
+  <div class="musts">
+    <div class="panel"><b>≤ 3:00</b><span>every second earns its place</span></div>
+    <div class="panel"><b>বাংলা</b><span>the factory's alert, spoken in bangla</span></div>
+    <div class="panel"><b>real ui</b><span>the live site, recorded</span></div>
+    <div class="panel"><b>labelled</b><span>sample data says it's sample</span></div>
+  </div>
+</div></section>
+
+<section class="part" id="believe"><div class="box">
+  <div class="eyebrow">what we believe</div>
+  <h2 class="title">trust is built on <em>lines you don't cross</em>.</h2>
+  <div class="rules">
+    <div class="panel"><b>bangla first</b><span>built in bangladesh, for the people who run its factories.</span></div>
+    <div class="panel"><b>neutral</b><span>no side between buyer and factory. that's why both can trust it.</span></div>
+    <div class="panel"><b>no personal data</b><span>no owner names or phones. nothing about individual workers.</span></div>
+    <div class="panel"><b>every number sourced</b><span>public data only, every licence respected, nothing made up.</span></div>
+  </div>
+</div></section>
+
+<section class="part" id="pitch"><div class="box">
+  <div class="eyebrow">the pitch</div>
+  <h2 class="title">say it the <em>same way</em>.</h2>
+  <div class="panel pitch">
+    <p class="line">history, <em>set in stone</em>.</p>
+    <blockquote id="p30">bangladesh doesn't lose orders for lack of factories. it loses them for lack of proof. in 18 days of november, $254m of orders left the country, yet on 1 november three in four factories were running. buyers couldn't tell which, so they pulled out of all of them. poneglyph keeps a record of every factory that nobody can rewrite: who kept running, who caused a delay, and how each one answered. when trouble hits, the factory hears first. orders go where the proof is.</blockquote>
+    <button id="copy" type="button">copy</button>
+  </div>
+  <div class="words">
+    <div class="panel say"><h3>we say</h3><ul><li>the factory answered</li><li>kept running</li><li>set in stone</li><li>orders go where the proof is</li></ul></div>
+    <div class="panel not"><h3>we never say</h3><ul><li>the factory failed, when a shock hit it</li><li>bangladesh is risky</li><li>a number we can't source</li></ul></div>
+  </div>
+</div></section>
+
+<footer class="end">
+  <img src="../web/public/crest.png" alt="">
+  <p>orders go where the proof is.</p>
+  <small>speedwagon foundation</small>
+</footer>
+
+<script>
+document.getElementById("copy").addEventListener("click", async e => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText(document.getElementById("p30").textContent.trim()); b.textContent = "copied ✓"; }
+  catch { b.textContent = "select + copy"; }
+  setTimeout(() => (b.textContent = "copy"), 1600);
+});
+(function(){
+  const links = [...document.querySelectorAll('.jump a[href^="#"]')];
+  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return;
+    links.forEach(a => a.classList.toggle("here", a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-45% 0px -50% 0px" });
+  document.querySelectorAll("section[id]").forEach(s => io.observe(s));
+})();
+
+/* rivals */
+(function(){
+  const F='<i class="f"></i>', H='<i class="h"></i>', O='<i class="o"></i>';
+  const R = [
+    ["global risk","everstream · resilinc · prewave · sphera",H,O,H,O,O,"quote · prewave €1.3m / 3 yrs"],
+    ["buyer portals","inspectorio · infor nexus · tradebeyond",H,H,F,O,O,"per brand, quote"],
+    ["audits + esg","sedex · worldly · amfori · better work",F,O,F,H,O,"better work $1.3–1.8k per report"],
+    ["bd's own systems","bgmea esg · open supply hub · rsc",F,O,H,F,H,"free · osh api $225/mo"],
+    ["local erp","factory and buying-house software",F,H,F,O,F,"factory pays"],
+    ["trade + registry data","importyeti · altana · sayari",H,O,O,F,O,"importyeti free"],
+    ["closest analog","stch: india + bd factory network",H,H,F,O,H,"sells clothes · $7m, apr 2026"],
+  ];
+  const us = ["poneglyph","per factory, live, in bangla",F,F,F,F,F,"factories free"];
+  const tr = (r,c="") => `<tr class="${c}"><td><b>${r[0]}</b><span>${r[1]}</span></td>${r.slice(2,7).map(x=>`<td>${x}</td>`).join("")}<td class="p">${r[7]}</td></tr>`;
+  document.getElementById("rivalrows").innerHTML = R.map(r=>tr(r)).join("") + tr(us,"us");
+  const src = u => ` <a class="cite" href="${u}" target="_blank" rel="noreferrer">↗</a>`;
+  const shine = [
+    "<b>nobody keeps delivery per factory across buyers.</b> portals track on-time inside one brand's orders; risk tools read news; bangladesh's systems cover esg.",
+    "<b>factories already drown in repeats.</b> bangladesh averages 3.6 audits per factory a year, the highest tracked; one factory had \"eight social audits within two weeks\". one record, answered once, is relief, not another portal." + src("https://thefinancialexpress.com.bd/home/apparel-industry-tops-social-audit-even-amid-a-global-decline"),
+    "<b>local feeds nobody abroad reads.</b> daily gas sheets, the hourly grid, utility notices in bangla. we found no global tool that advertises bangla.",
+    "<b>buyers already pay per factory.</b> better work charges $1,300–1,770 per factory report, so the budget line exists." + src("https://betterwork.org/wp-content/uploads/Better-Work-membership-contribution-2026.pdf"),
+    "<b>neutral, and who caused the delay.</b> we don't sell clothes or belong to one brand. buyers met their own deadlines 60.1% of the time; nobody records it per order." + src("https://cascale.org/wp-content/uploads/2025/11/Cascale-BBPPI-Report-11-2025.pdf"),
+  ];
+  const lose = [
+    "<b>money and scale.</b> one apparel platform serves 40,000+ organisations. <i>our answer:</i> depth in bangladesh that's costly to copy from abroad." + src("https://www.inspectorio.com/press-release/apax-digital-funds-invest-in-inspectorio/"),
+    "<b>some already let suppliers answer.</b> <i>our answer:</i> those are esg questionnaires. we ask about running and delivery, in bangla.",
+    "<b>big players are buying factory data.</b> ul solutions is buying worldly for about $350m. <i>our answer:</i> that proves the data is worth buying. delivery is the slice nobody holds." + src("https://www.ul.com/news/ul-solutions-inc-enters-definitive-agreement-acquire-worldly-holdings-inc-expanding-ultrus"),
+  ];
+  document.getElementById("shine").innerHTML = shine.map(s=>`<li>${s}</li>`).join("");
+  document.getElementById("lose").innerHTML = lose.map(s=>`<li>${s}</li>`).join("");
+})();
+
+/* the fleet: one dot per public source, lit if it was reachable */
+(function(){
+  const G = [["identity","who the factory is",97,52],["trade","what moves",90,52],["energy","what powers it",59,51],["geo","where it stands",79,57],["events","what's happening",140,80]];
+  document.getElementById("rows").innerHTML = G.map(([k,l,n,on]) =>
+    `<div class="row"><div class="lab"><b>${k}</b> · ${l}<br>${on} of ${n} reachable</div><div class="dots">${
+      Array.from({length:n},(_,i)=>`<i class="${i<on?"on":""}" style="animation-delay:${(i*137)%3200}ms"></i>`).join("")}</div></div>`).join("");
+})();
+
+/* the deck: 7 slides, a wild frame and a sober point */
+(function(){
+  const S = [
+    ["01","the problem","<em>fog of war.</em> a game map of bangladesh under fog. 1 nov: 529 tiles go dark, 1,605 stay lit, and the buyer can't see any of it.","<b>$254m left in 18 days.</b> 3 in 4 were running.","sober version: the map and two numbers."],
+    ["02","the hidden bill","<em>the receipt.</em> a chargeback receipt printed long: 3% · 6% · 10% · 15%. at the bottom: \"buyer missed its own deadlines 39.9% of the time. exemption: none.\"","<b>the attribution gap.</b> factories pay for delays they didn't cause.","sober version: the fee ladder and the 60.1% gauge."],
+    ["03","the product","<em>the replay.</em> a tape rewinds one factory's november: the gas cut, it hears first, it answers, the buyer sees the plan, it ships, set in stone.","<b>poneglyph in one flow</b>, real screens from the live site.","sober version: three screenshots, left to right."],
+    ["04","the landscape","<em>character select.</em> rivals as fighter cards with stat bars: sees bd factories, delivery, factory answers, bangla. poneglyph is the last card.","<b>everyone owns a slice. nobody owns delivery.</b>","sober version: the rivals table."],
+    ["05","the model","<em>the shop.</em> an in-game shop: what a buyer can buy, and what a factory gets free, forever.","<b>buyers pay. factories never do.</b>","sober version: three cards."],
+    ["06","how it works","<em>the tech tree.</em> every source a node, feeding four thinking agents, feeding one stone.","<b>a fleet of agents, not a wrapper.</b>","sober version: sources → agents → record."],
+    ["07","the impact","<em>the campaign map.</em> the map lights up belt by belt, and the flag says 9.3.","<b>sdg 9.3:</b> factories with a verified record, orders kept through a shock.","sober version: indicator tiles."],
+  ];
+  document.getElementById("slides").innerHTML = S.map(s=>`<div class="panel slide"><div class="bar"><span class="mono">slide ${s[0]}</span><span class="chip">${s[1]}</span></div><div class="body"><p class="nut">${s[2]}</p><p>${s[3]}</p><p class="sane">${s[4]}</p></div></div>`).join("");
+})();
+
+/* the video: three takes */
+(function(){
+  const C = [
+    { name:"one november", pick:true,
+      idea:"<b>the clearest take.</b> one buyer, her 40 factories, one month. replay rewinds november so we see what really happened. the most product on screen.",
+      beats:[
+        ["0:00–0:30","team + problem","speedwagon foundation. a buyer's sheet of 40 factories. 1 nov: unrest in the news. she can't tell who's running, so she cuts all 40.","\"in 18 days, $254m of orders left bangladesh. on 1 november, three in four factories were running.\""],
+        ["0:30–1:10","the product","poneglyph. \"33 of your 40 are running.\"","\"poneglyph shows buyers which factories are running, and how each one answered its last shock.\""],
+        ["1:10–1:50","the factory hears first","gas cut in gazipur. demo knit (sample) gets a bangla voice note at 8:00 am and answers with a plan. the buyer sees the plan, not a surprise.","<span class=\"bnl\">\"গ্যাস কাট আসছে। প্ল্যান যোগ করুন।\"</span> \"the factory hears first. the buyer gets a plan, not a surprise.\"",true],
+        ["1:50–2:25","how it works","every source lights up → reader, matcher, forecaster, verifier → one stone. replay rewinds november.","\"agents read every source, in bangla and english. every outcome is set in stone. we replay what really happened.\""],
+        ["2:25–2:45","sdg 9.3","indicator tiles count up: factories with a record, orders kept.","\"sdg 9.3: small factories, kept in the value chain, with proof.\""],
+        ["2:45–3:00","launch + growth","the map lights up, belt by belt. end card and link.","\"orders go where the proof is.\""],
+      ]},
+    { name:"fog of war",
+      idea:"<b>cinematic.</b> the whole video is a strategy game: bangladesh under fog, and poneglyph lifts it factory by factory. the strongest opening.",
+      beats:[
+        ["0:00–0:30","team + problem","a game map of bangladesh, covered in fog. 529 tiles flicker. a buyer's cursor selects all of them and hits \"remove\".","\"buyers are playing bangladesh in fog of war.\""],
+        ["0:30–1:30","lift the fog","poneglyph scans. tiles reveal one by one: who's running, who answered.","\"poneglyph lifts the fog, one factory at a time.\"",true],
+        ["1:30–2:25","how it works","the agents as units on the map; the record as a stone at the centre.","\"agents watch every source. one record nobody can rewrite.\""],
+        ["2:25–2:45","sdg 9.3","the fog clears from the whole map.","\"sdg 9.3: no more cutting a whole country.\""],
+        ["2:45–3:00","launch","the map lights up, belt by belt.","\"orders go where the proof is.\""],
+      ]},
+    { name:"two factories",
+      idea:"<b>simple and emotional.</b> same shock, two factories, split screen. today the buyer can't tell them apart. with poneglyph she can.",
+      beats:[
+        ["0:00–0:30","team + problem","split screen: two factories, same street in gazipur, same gas cut.","\"same street. same gas cut. to a buyer, they look the same.\""],
+        ["0:30–1:30","the difference","the left one hears first, in bangla, and answers with a plan. the right one goes silent. the buyer can finally tell them apart.","\"one answered. one didn't. now the buyer can see it.\"",true],
+        ["1:30–2:25","set in stone","both outcomes carved into stone. replay rewinds to who caused the delay.","\"every outcome is set in stone.\""],
+        ["2:25–2:45","sdg 9.3","the left factory's orders come back.","\"good factories keep their orders.\""],
+        ["2:45–3:00","launch","the map and the end card.","\"guess who she keeps.\""],
+      ]},
+  ];
+  const tabs = document.getElementById("tabs"), box = document.getElementById("concepts");
+  tabs.innerHTML = C.map((c,i)=>`<button role="tab" aria-selected="${i===0}" data-i="${i}">${c.name}${c.pick?'<span class="pick">our pick</span>':''}</button>`).join("");
+  box.innerHTML = C.map((c,i)=>`<div class="concept ${i===0?"on":""}"><div class="panel idea">${c.idea}</div><div class="beats">${
+    c.beats.map(b=>`<div class="beat ${b[4]?"demo":""}"><div class="t">${b[0]}<b>${b[1]}</b></div><div>${b[2]}</div><div class="say">${b[3]}</div></div>`).join("")}</div></div>`).join("");
+  tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+    tabs.querySelectorAll("button").forEach(x=>x.setAttribute("aria-selected", x===b));
+    box.querySelectorAll(".concept").forEach((x,i)=>x.classList.toggle("on", i==b.dataset.i)); });
+})();
+</script>
+</body>
+</html>
