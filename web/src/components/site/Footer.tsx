@@ -1,4 +1,3 @@
-import { LogoMark } from "@/components/brand/Logo";
 import { LINKS } from "./links";
 import StoneWordmark from "./StoneWordmark";
 import TeamRow from "./TeamRow";
@@ -50,7 +49,8 @@ export default function Footer() {
 
         <div className="foot-col">
           <h2>poneglyph</h2>
-          <LogoMark className="foot-moody" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo-bare.png" alt="" width={56} height={56} className="foot-logo" />
           <p className="foot-tag">History, set in stone.</p>
           <a className="to-top" href="#">
             back to top

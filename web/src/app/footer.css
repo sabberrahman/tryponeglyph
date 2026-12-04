@@ -270,9 +270,10 @@
   }
 }
 
-.foot-moody {
-  width: 44px;
-  height: 52px;
+.foot-logo {
+  display: block;
+  width: 56px;
+  height: 56px;
   margin: 0 0 8px -4px;
 }
 

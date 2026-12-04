@@ -48,7 +48,7 @@ export function Nav() {
       <div className={`nav-bar ${scrolled ? "is-pill" : ""}`}>
         <a href="#top" aria-label="poneglyph home" className="flex items-center gap-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo-mark.png" alt="" width={80} height={48} className="nav-logo" />
+          <img src="/logo-bare.png" alt="" width={48} height={48} className="nav-logo" />
           <span className="text-[19px] font-semibold tracking-[-0.035em] text-ink">poneglyph</span>
         </a>
 
