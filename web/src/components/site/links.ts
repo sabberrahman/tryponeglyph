@@ -7,5 +7,6 @@ export const LINKS = {
   glossary: `${REPO}/blob/main/docs/glossary.md`,
   sdg: `${REPO}/blob/main/docs/sdg.md`,
   sources: `${REPO}/blob/main/docs/research/sources.md`,
+  script: `${REPO}/blob/main/docs/film-script.md`,
   moody: `${REPO}/blob/main/docs/brand/README.md`,
 };

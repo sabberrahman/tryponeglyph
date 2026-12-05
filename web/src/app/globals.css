@@ -300,9 +300,34 @@ body {
   .mm-ghost, .mm-shadow, .mm-mood { transition: none; }
 }
 
-/* theater transcript: the line being spoken */
-.tl.is-on { background: rgba(25, 195, 125, 0.16); color: #fff; }
-.tl.is-on > span:first-child { color: #7ef0bb; }
+/* under the hero film: its chapters as small chips, each one opens the player at that moment */
+.vid-chapters { scrollbar-width: none; }
+.vid-chapters::-webkit-scrollbar { display: none; }
+.vid-chip {
+  display: inline-flex; flex: none; align-items: center; gap: 6px;
+  height: 26px; padding: 0 10px; border-radius: 99px;
+  border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  color: var(--ink-2); white-space: nowrap; cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.vid-chip:hover { border-color: var(--accent); color: var(--ink); }
+.vid-chip svg { width: 14px; height: 14px; }
+.vid-chip-script { background: var(--ink); border-color: var(--ink); color: #f2f1ee; }
+.vid-chip-script:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* while the film is open, the page behind the stage is not painted */
+html.film-open body > :not([data-theater]) { visibility: hidden; }
+
+/* theater script: the scene being spoken opens up, and each of its words lights at the moment it is said */
+.fs-scene { opacity: 0.55; transition: opacity 0.25s, background 0.25s; }
+.fs-scene:hover { opacity: 0.85; }
+.fs-scene.is-on { opacity: 1; background: #1b1b19; box-shadow: inset 0 0 0 1.5px rgba(238, 91, 35, 0.65); padding-block: 14px; }
+.fs-scene.is-on .fs-n { color: #ff7a45; }
+.fs-scene.is-on .fs-say { margin-top: 10px; font-size: 20px; font-weight: 600; line-height: 1.26; letter-spacing: -0.025em; }
+.fs-scene.is-on .fs-w { color: rgba(242, 241, 238, 0.3); transition: color 0.12s; }
+.fs-scene.is-on .fs-w.lit { color: #f2f1ee; }
+.fs-scene.is-on .fs-w.hot.lit { color: #ff7a45; }
+.fs-scene .fs-br:hover { text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.35); text-underline-offset: 3px; }
 
 /* hero accent: a soft band of light glides across the green letters every few seconds, and on hover */
 .sheen {
