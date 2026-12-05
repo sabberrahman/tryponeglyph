@@ -1,5 +1,5 @@
 # Sources
-Every outside source cited in this repo: **229 distinct links from 139 publishers**. They're grouped by publisher, most-cited first, and each entry shows which pages cite it. Figures we couldn't verify are flagged **[U]** in the page that uses them.
+Every outside source cited in this repo: **231 distinct links from 141 publishers**. They're grouped by publisher, most-cited first, and each entry shows which pages cite it. Figures we couldn't verify are flagged **[U]** in the page that uses them.
 
 ## Publishers at a glance
 
@@ -22,7 +22,7 @@ Every outside source cited in this repo: **229 distinct links from 139 publisher
 | [jojowiki.com](#jojowikicom) | 2 |
 | [observerbd.com](#observerbdcom) | 2 |
 | [sdgs.un.org](#sdgsunorg) | 2 |
-| 121 more publishers | 1 each |
+| 123 more publishers | 1 each |
 | [Open-source repositories (github.com)](#githubcom) | 53 |
 
 ---
@@ -59,13 +59,13 @@ Every outside source cited in this repo: **229 distinct links from 139 publisher
 - [Apparel sub contractors now get pie export incentives](https://www.tbsnews.net/economy/rmg/apparel-sub-contractors-now-get-pie-export-incentives-1221556) · cited in [bangladesh-rmg-2026.md](bangladesh-rmg-2026.md)
 - [Freight rates triple middle east crisis cuts air cargo capacity](https://www.tbsnews.net/economy/freight-rates-triple-middle-east-crisis-cuts-air-cargo-capacity-1386266) · cited in [order-lifecycle.md](../order-lifecycle.md), [bangladesh-rmg-2026.md](bangladesh-rmg-2026.md), [money-and-trust.md](money-and-trust.md)
 - [Knitwear factories report cancelled or reduced export orders amid gas power crises](https://www.tbsnews.net/economy/rmg/55-knitwear-factories-report-cancelled-or-reduced-export-orders-amid-gas-power-crises) · cited in [bangladesh-rmg-2026.md](bangladesh-rmg-2026.md), [competitors.md](competitors.md), [money-and-trust.md](money-and-trust.md)
-- [TBS, 3 Sep 2026](https://www.tbsnews.net/node/1532431) · cited in [bangladesh-rmg-2026.md](bangladesh-rmg-2026.md), [market-and-users.md](market-and-users.md), [regulation-and-trade.md](regulation-and-trade.md)
+- [TBS, 3 Sep 2026](https://www.tbsnews.net/node/1532431) · cited in [film-script.md](../film-script.md), [bangladesh-rmg-2026.md](bangladesh-rmg-2026.md), [market-and-users.md](market-and-users.md), [regulation-and-trade.md](regulation-and-trade.md)
 - [TBS, Oct 2025](https://www.tbsnews.net/node/1254896) · cited in [money-and-trust.md](money-and-trust.md), [regulation-and-trade.md](regulation-and-trade.md)
 
 ## thedailystar.net
 
 - [Bangladeshs personal data protection ordinance key takeaways](https://www.thedailystar.net/tech-startup/news/bangladeshs-personal-data-protection-ordinance-2025-key-takeaways-4015401) · cited in [regulation-and-trade.md](regulation-and-trade.md)
-- [Daily Star](https://www.thedailystar.net/business/news/garment-powerhouse-3556831) · cited in [bangladesh-rmg-2026.md](bangladesh-rmg-2026.md)
+- [Daily Star](https://www.thedailystar.net/business/news/garment-powerhouse-3556831) · cited in [film-script.md](../film-script.md), [bangladesh-rmg-2026.md](bangladesh-rmg-2026.md)
 - [Fsru fragility exposing gas supply vulnerabilities](https://www.thedailystar.net/business/news/fsru-fragility-exposing-gas-supply-vulnerabilities-4241201) · cited in [bangladesh-rmg-2026.md](bangladesh-rmg-2026.md)
 - [Us again imposes tariff bangladesh](https://www.thedailystar.net/news/bangladesh/diplomacy/news/us-again-imposes-10-tariff-bangladesh-4231701) · cited in [bangladesh-rmg-2026.md](bangladesh-rmg-2026.md), [competitors.md](competitors.md), [market-and-users.md](market-and-users.md), [regulation-and-trade.md](regulation-and-trade.md)
 
@@ -143,7 +143,7 @@ Every outside source cited in this repo: **229 distinct links from 139 publisher
 
 ## aljazeera.com
 
-- [Bangladesh garment factories disrupted as protests continue for third day](https://aljazeera.com/news/2026/11/2/bangladesh-garment-factories-disrupted-as-protests-continue-for-third-day) · cited in [bangladesh-rmg-2026.md](bangladesh-rmg-2026.md), [market-and-users.md](market-and-users.md)
+- [Bangladesh garment factories disrupted as protests continue for third day](https://aljazeera.com/news/2026/11/2/bangladesh-garment-factories-disrupted-as-protests-continue-for-third-day) · cited in [film-script.md](../film-script.md), [bangladesh-rmg-2026.md](bangladesh-rmg-2026.md), [market-and-users.md](market-and-users.md)
 
 ## allthingsdistributed.com
 
@@ -191,11 +191,11 @@ Every outside source cited in this repo: **229 distinct links from 139 publisher
 
 ## bonikbarta.com
 
-- [Bonik Barta, 3 Jul 2026](https://en.bonikbarta.com/business/DfOnfNNUItb0Mv4b) · cited in [problem.md](../problem.md), [bangladesh-rmg-2026.md](bangladesh-rmg-2026.md), [competitors.md](competitors.md)
+- [Bonik Barta, 3 Jul 2026](https://en.bonikbarta.com/business/DfOnfNNUItb0Mv4b) · cited in [film-script.md](../film-script.md), [problem.md](../problem.md), [bangladesh-rmg-2026.md](bangladesh-rmg-2026.md), [competitors.md](competitors.md)
 
 ## brecorder.com
 
-- [Global fashion brands shift orders from bangladesh to india amid unrest](https://www.brecorder.com/news/40451042/global-fashion-brands-shift-orders-from-bangladesh-to-india-amid-unrest) · cited in [problem.md](../problem.md), [sdg.md](../sdg.md), [README.md](README.md), [bangladesh-rmg-2026.md](bangladesh-rmg-2026.md), [market-and-users.md](market-and-users.md), [money-and-trust.md](money-and-trust.md)
+- [Global fashion brands shift orders from bangladesh to india amid unrest](https://www.brecorder.com/news/40451042/global-fashion-brands-shift-orders-from-bangladesh-to-india-amid-unrest) · cited in [film-script.md](../film-script.md), [problem.md](../problem.md), [sdg.md](../sdg.md), [README.md](README.md), [bangladesh-rmg-2026.md](bangladesh-rmg-2026.md), [market-and-users.md](market-and-users.md), [money-and-trust.md](money-and-trust.md)
 
 ## bssnews.net
 
@@ -399,7 +399,7 @@ Every outside source cited in this repo: **229 distinct links from 139 publisher
 
 ## maritimegateway.com
 
-- [Wage protests disrupt bangladesh garment factories as government forms pay board](https://www.maritimegateway.com/wage-protests-disrupt-529-bangladesh-garment-factories-as-government-forms-pay-board/) · cited in [order-lifecycle.md](../order-lifecycle.md), [sdg.md](../sdg.md), [README.md](README.md), [bangladesh-rmg-2026.md](bangladesh-rmg-2026.md)
+- [Wage protests disrupt bangladesh garment factories as government forms pay board](https://www.maritimegateway.com/wage-protests-disrupt-529-bangladesh-garment-factories-as-government-forms-pay-board/) · cited in [film-script.md](../film-script.md), [order-lifecycle.md](../order-lifecycle.md), [sdg.md](../sdg.md), [README.md](README.md), [bangladesh-rmg-2026.md](bangladesh-rmg-2026.md)
 
 ## member.bkmea.com
 
@@ -431,7 +431,7 @@ Every outside source cited in this repo: **229 distinct links from 139 publisher
 
 ## newsonair.gov.in
 
-- [Labour unrest in bangladesh over factories shut in savar ashulia workers block highway in gazipur](https://newsonair.gov.in/labour-unrest-in-bangladesh-over-50-factories-shut-in-savar-ashulia-workers-block-highway-in-gazipur/) · cited in [problem.md](../problem.md), [bangladesh-rmg-2026.md](bangladesh-rmg-2026.md)
+- [Labour unrest in bangladesh over factories shut in savar ashulia workers block highway in gazipur](https://newsonair.gov.in/labour-unrest-in-bangladesh-over-50-factories-shut-in-savar-ashulia-workers-block-highway-in-gazipur/) · cited in [film-script.md](../film-script.md), [problem.md](../problem.md), [bangladesh-rmg-2026.md](bangladesh-rmg-2026.md)
 
 ## newswire.lk
 
@@ -449,6 +449,10 @@ Every outside source cited in this repo: **229 distinct links from 139 publisher
 
 - [OSH FAQ](https://info.opensupplyhub.org/faqs) · cited in [competitors.md](competitors.md)
 
+## outlookindia.com
+
+- [Bangladesh garment crisis zara hm orders shift india factory unrest textile industry](https://www.outlookindia.com/international/bangladesh-garment-crisis-zara-hm-orders-shift-india-factory-unrest-textile-industry) · cited in [film-script.md](../film-script.md)
+
 ## parametrixinsurance.com
 
 - [Parametrix raises 27m in series b round](https://www.parametrixinsurance.com/in-the-news/parametrix-raises-27m-in-series-b-round) · cited in [competitors.md](competitors.md), [lessons.md](lessons.md)
@@ -460,6 +464,10 @@ Every outside source cited in this repo: **229 distinct links from 139 publisher
 ## pgcb.gov.bd
 
 - [PGCB](https://pgcb.gov.bd/) · cited in [data-landscape.md](data-landscape.md)
+
+## prothomalo.com
+
+- [Global fashion brands shift orders from bangladesh to india amid unrest](https://en.prothomalo.com/business/local/8r9ch1pjcd) · cited in [film-script.md](../film-script.md)
 
 ## public-inspection.federalregister.gov
 
